@@ -1,0 +1,60 @@
+{
+  "amendment": "003_full_appendix_lstm_grid_and_windows",
+  "registered_utc": "2026-11-18T23:57:14.434291+00:00",
+  "authorization": "Author requested all V1 Appendix LSTM grid candidates and longer observation windows after initial mass-spring results.",
+  "scope": {
+    "method": "LSTM",
+    "dofs": [
+      2,
+      4
+    ],
+    "depths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "widths": [
+      32,
+      50,
+      64,
+      128,
+      256
+    ],
+    "initial_learning_rates": [
+      0.005,
+      0.001,
+      0.0005,
+      0.0001
+    ],
+    "window_samples": [
+      20,
+      40,
+      80
+    ],
+    "sample_step_seconds": 0.005,
+    "forecast_steps": 1,
+    "grid_seed": 42,
+    "selected_repeat_seeds": [
+      123,
+      2026
+    ],
+    "epochs": 2000,
+    "batch_size": 32,
+    "total_grid_candidates": 480
+  },
+  "unchanged": "Physical systems, data, train0-5s/test0-20s, train-only normalization, actual past observed acceleration inputs, LSTM architecture class, Adam and ReduceLROnPlateau settings.",
+  "within_trial_checkpoint": "Minimum physical joint validation acceleration NRMSE on the target range supported by that window; scheduler uses standardized MSE on that same range, as in initial protocol.",
+  "cross_candidate_selection": "Rescore the saved best checkpoint of every candidate on common validation target indices80 onward; among errors within1%relative of best, prefer minimum parameter count, then lower error, then shorter window for an exact tie.",
+  "reuse": "The16 completed seed42 window20 trials forN2/N4 have identical within-trial conditions and can be reused without replacing records. Their checkpoints are rescored on the common validation range.",
+  "primary_test_metric": "Joint acceleration NRMSE on t>5s, same3000targettimes as initial experiment. Full traces start at test index80, supported by every window.",
+  "selection_freeze": "No new test predictions or test metrics for expanded candidates until all480grid candidates are accounted for and per-window plus overall selections have been frozen. Initial test results were already known before this author-requested extension.",
+  "comparisons": "Retain original20window8candidate baseline; compare80candidate20window winner and full80candidate longer-window winners, plus overallwinner. Report repeated seeds without best-seed selection.",
+  "checkpoint_recovery": "Save optimizer/scheduler/model/RNG/history for interruption recovery; no silent shortening of2000epoch budget.",
+  "source_manuscript": "MSD_revision_package_20261118/Revised_manuscript/reproducibility/revision_markup/Revised_manuscript_clean.tex Table hyperparameter_search_pool",
+  "data_sha256": {
+    "2": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+    "4": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a"
+  },
+  "manuscript_changes": false
+}

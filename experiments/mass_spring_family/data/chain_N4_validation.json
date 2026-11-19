@@ -1,0 +1,86 @@
+{
+  "dof": 4,
+  "reference_check": {
+    "method": "RK45",
+    "rtol": 2e-12,
+    "atol": 2e-14,
+    "max_step": 0.01,
+    "nfev": 23090,
+    "max_abs_difference": {
+      "q": 5.84360337896328e-12,
+      "v": 1.4023338046342815e-11,
+      "a": 4.289013588731905e-11
+    },
+    "relative_l2_difference": {
+      "q": 5.05345253450207e-12,
+      "v": 5.397256374821529e-12,
+      "a": 5.828715939228076e-12
+    },
+    "maximum_relative_energy_balance_error": 9.975242853954569e-12
+  },
+  "complex_step_jacobian_max_abs_difference": 1.7763568394002505e-15,
+  "finite_time_sensitivity": {
+    "duration": 20.0,
+    "state_scaling": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "scaled_coordinates": "q and v/omega0; omega0=sqrt(k0/m)",
+    "omega0": 2.0,
+    "maximum_singular_value": 1.7445165746850053,
+    "maximum_finite_time_exponent": 0.027823874135437993,
+    "singular_values": [
+      1.7445165746850053,
+      0.9494481431267261,
+      0.775695365736769,
+      0.6693805029869493,
+      0.5495819485776298,
+      0.474257624089353,
+      0.38746659713287795,
+      0.21087758437483858
+    ],
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "max_step": 0.02,
+    "interpretation": "Finite-time sensitivity over the 20-second comparison interval; not an asymptotic chaos classification"
+  },
+  "tighter_finite_time_sensitivity": {
+    "duration": 20.0,
+    "state_scaling": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "scaled_coordinates": "q and v/omega0; omega0=sqrt(k0/m)",
+    "omega0": 2.0,
+    "maximum_singular_value": 1.744516574685005,
+    "maximum_finite_time_exponent": 0.027823874135437986,
+    "singular_values": [
+      1.744516574685005,
+      0.9494481431267258,
+      0.7756953657367688,
+      0.6693805029869496,
+      0.5495819485776315,
+      0.47425762408935385,
+      0.38746659713287684,
+      0.2108775843748384
+    ],
+    "rtol": 2e-12,
+    "atol": 2e-14,
+    "max_step": 0.01,
+    "interpretation": "Finite-time sensitivity over the 20-second comparison interval; not an asymptotic chaos classification"
+  },
+  "finite_time_exponent_absolute_difference": 6.938893903907228e-18,
+  "status": "passed"
+}

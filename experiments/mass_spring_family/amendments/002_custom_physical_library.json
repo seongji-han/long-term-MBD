@@ -1,0 +1,124 @@
+{
+  "recorded_at": "2026-11-18T21:31:46.026990+00:00",
+  "method": "SINDy-PI with locally customized mechanical candidate libraries",
+  "degrees_of_freedom": [
+    2,
+    4
+  ],
+  "author_authorization": "Use customized candidates similar in physical-prior principle to the existing dynamical examples and the original SINDy-PI implementation; follow-up restricted to 2 and 4 DOF.",
+  "provenance": "This is an author-approved follow-up after the original global-polynomial results were known. This complete candidate rule is frozen before any follow-up fitting or scoring.",
+  "original_results_preserved": true,
+  "original_protocol_unchanged": true,
+  "optimizer": "pysindy.SINDyPI",
+  "optimizer_settings": {
+    "threshold": 0.0001,
+    "tol": 1e-05,
+    "thresholder": "l1",
+    "max_iter": 6000,
+    "normalize_columns": false,
+    "model_subset": [
+      0
+    ]
+  },
+  "library_input": "Explicit, independently checked custom design matrices passed to the actual SINDyPI optimizer.",
+  "lhs": "One acceleration derivative a_i, estimated from training v_i using the same second-order finite-difference operator as the initial run.",
+  "rhs": [
+    "1",
+    "q_i",
+    "q_i^3",
+    "v_i",
+    "(q_j-q_i) for neighboring j",
+    "(q_j-q_i)^3 for neighboring j",
+    "(v_j-v_i) for neighboring j"
+  ],
+  "physical_prior": "Known local chain connectivity; on-site and connecting linear/cubic spring-force candidates; on-site and relative linear damping candidates; constant diagonal masses. Coefficients are learned, not supplied.",
+  "unused_possible_terms": "A constant force, nonlinear connecting springs, and relative damping are allowed even though absent from the generated reference system.",
+  "implicit_representation": "Affine in each acceleration, with that acceleration as the implicit LHS and its fitted RHS coefficient constrained to zero.",
+  "prediction": "Causal one-step hold from previous measured positions and velocities. No acceleration or derivative estimates are RHS inputs for this mass-spring candidate set.",
+  "common_start_index": 20,
+  "training_end": 5.0,
+  "evaluation_end": 20.0,
+  "hyperparameter_search": false,
+  "threshold_tuning": false,
+  "test_use": "Fit all N=2 and N=4 rows before test evaluation. No follow-up configuration selection by test error.",
+  "source_sha256": "b7e3a5c4b1fd08c826d2422c47c272e7407009370c785c9e27f435fea63a4972",
+  "data_sha256": {
+    "2": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+    "4": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a"
+  },
+  "candidate_names": {
+    "2": {
+      "0": [
+        "1",
+        "q1",
+        "q1^3",
+        "v1",
+        "(q2-q1)",
+        "(q2-q1)^3",
+        "(v2-v1)"
+      ],
+      "1": [
+        "1",
+        "q2",
+        "q2^3",
+        "v2",
+        "(q1-q2)",
+        "(q1-q2)^3",
+        "(v1-v2)"
+      ]
+    },
+    "4": {
+      "0": [
+        "1",
+        "q1",
+        "q1^3",
+        "v1",
+        "(q2-q1)",
+        "(q2-q1)^3",
+        "(v2-v1)"
+      ],
+      "1": [
+        "1",
+        "q2",
+        "q2^3",
+        "v2",
+        "(q1-q2)",
+        "(q1-q2)^3",
+        "(v1-v2)",
+        "(q3-q2)",
+        "(q3-q2)^3",
+        "(v3-v2)"
+      ],
+      "2": [
+        "1",
+        "q3",
+        "q3^3",
+        "v3",
+        "(q2-q3)",
+        "(q2-q3)^3",
+        "(v2-v3)",
+        "(q4-q3)",
+        "(q4-q3)^3",
+        "(v4-v3)"
+      ],
+      "3": [
+        "1",
+        "q4",
+        "q4^3",
+        "v4",
+        "(q3-q4)",
+        "(q3-q4)^3",
+        "(v3-v4)"
+      ]
+    }
+  },
+  "implementation_revisions": [
+    {
+      "recorded_at": "2026-11-18T21:32:57.801721+00:00",
+      "source_sha256": "99899977b90f2c73a877efd3a8b496cc861b0a3aa421438506803edbeebd1163",
+      "reason": "Audit self-coefficient tolerance corrected from1e-7 to declared optimizer tolerance1e-5; completed row fits may be reused after hash/settings checks. No optimizer, feature, data, or prediction changes.",
+      "evidence": "FinalN4row optimizer statusoptimal with constrained coefficient-2.37612039e-7, finitephysicalcoefficients.",
+      "before_any_followup_test_evaluation": true
+    }
+  ]
+}

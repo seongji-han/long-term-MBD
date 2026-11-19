@@ -1,0 +1,621 @@
+{
+  "status": "complete",
+  "dofs": [
+    2,
+    4,
+    6
+  ],
+  "metric": "Relative L2 acceleration NRMSE at t > 5s: norm(prediction-reference)/norm(reference)",
+  "amendment_sha256": "243578d309bd678134fcb33086311b94928ed2c702dbf2f64fc32e6111e34f42",
+  "LSTM_family_summary_sha256": "0e3f1f8d31199879180783c22b9308457cde20fdd89fde87c879e97673713b67",
+  "scores": [
+    {
+      "dof": 2,
+      "method": "MLP",
+      "seed_count": 3,
+      "mean_percent": 1386.5510980058682,
+      "sample_sd_percentage_points": 73.61802469245148,
+      "seed_scores_percent": [
+        1305.802463457422,
+        1449.9331764388724,
+        1403.9176541213103
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "LSTM",
+      "seed_count": 3,
+      "mean_percent": 13.070670906499359,
+      "sample_sd_percentage_points": 0.8671525112838179,
+      "seed_scores_percent": [
+        12.66653718971559,
+        14.066123189539779,
+        12.479352340242711
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "PINN",
+      "seed_count": 3,
+      "mean_percent": 95.90229056886352,
+      "sample_sd_percentage_points": 0.13360170712827676,
+      "seed_scores_percent": [
+        96.03234937711773,
+        95.76540752221071,
+        95.90911480726217
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "NeuralODE",
+      "seed_count": 3,
+      "mean_percent": 225.8595967961641,
+      "sample_sd_percentage_points": 6.637008105150301,
+      "seed_scores_percent": [
+        232.8707719508041,
+        219.67400104701892,
+        225.03401739066925
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "SINDy_PI_custom",
+      "seed_count": 1,
+      "mean_percent": 1.138484497401189,
+      "sample_sd_percentage_points": null,
+      "seed_scores_percent": [
+        1.138484497401189
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "MLP",
+      "seed_count": 3,
+      "mean_percent": 1548.0597504830382,
+      "sample_sd_percentage_points": 128.37640958642126,
+      "seed_scores_percent": [
+        1686.8188533770492,
+        1523.845850380141,
+        1433.5145476919247
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "LSTM",
+      "seed_count": 3,
+      "mean_percent": 52.916644639902046,
+      "sample_sd_percentage_points": 0.7254385983892396,
+      "seed_scores_percent": [
+        52.10826968346054,
+        53.13067795071751,
+        53.51098628552807
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "PINN",
+      "seed_count": 3,
+      "mean_percent": 94.83988266211351,
+      "sample_sd_percentage_points": 1.1476705396031304,
+      "seed_scores_percent": [
+        95.81862513016675,
+        95.12426529941463,
+        93.5767575567591
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "NeuralODE",
+      "seed_count": 3,
+      "mean_percent": 109.70699863286002,
+      "sample_sd_percentage_points": 2.4714116230071954,
+      "seed_scores_percent": [
+        112.01705508740567,
+        110.00304062888586,
+        107.10090018228853
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "SINDy_PI_custom",
+      "seed_count": 1,
+      "mean_percent": 1.2616170220700902,
+      "sample_sd_percentage_points": null,
+      "seed_scores_percent": [
+        1.2616170220700902
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "MLP",
+      "seed_count": 3,
+      "mean_percent": 1133.9152275314586,
+      "sample_sd_percentage_points": 161.94660477518298,
+      "seed_scores_percent": [
+        1187.9829602802495,
+        1261.9110776786495,
+        951.8516446354773
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "LSTM",
+      "seed_count": 3,
+      "mean_percent": 54.62494860392349,
+      "sample_sd_percentage_points": 2.5695962112218504,
+      "seed_scores_percent": [
+        51.73305506928144,
+        55.49597057012067,
+        56.645820172368374
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "PINN",
+      "seed_count": 3,
+      "mean_percent": 96.3803965542743,
+      "sample_sd_percentage_points": 0.6830829901851198,
+      "seed_scores_percent": [
+        95.59973870873522,
+        96.8683593217339,
+        96.67309163235375
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "NeuralODE",
+      "seed_count": 3,
+      "mean_percent": 120.39055705091648,
+      "sample_sd_percentage_points": 1.3045703422045247,
+      "seed_scores_percent": [
+        119.04306169956757,
+        121.64748221786563,
+        120.48112723531621
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "SINDy_PI_custom",
+      "seed_count": 1,
+      "mean_percent": 1.2850223173602409,
+      "sample_sd_percentage_points": null,
+      "seed_scores_percent": [
+        1.2850223173602409
+      ]
+    }
+  ],
+  "files": [
+    {
+      "dof": 2,
+      "method": "MLP",
+      "seed": 42,
+      "prediction": "results/MLP/N2/seed_42/prediction.npz",
+      "prediction_sha256": "044e3909d67bfc9c220138585fe09943d316d1ff6ce941f2f7676b9549b70899",
+      "metadata_sha256": "7959ec899e313d63099f64f9bf2d63f8f5d71f51e222d0bd7520dde15585df41",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 13.05802463457422,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "MLP",
+      "seed": 123,
+      "prediction": "results/MLP/N2/seed_123/prediction.npz",
+      "prediction_sha256": "643c60742b828e85db120c14bee73309100dbfa14be3ed8140baade6f7e8fdec",
+      "metadata_sha256": "381b322400dd6917728b81549ac003af5aecf6b1a94b0d635ace9a85c722d832",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 14.499331764388723,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "MLP",
+      "seed": 2026,
+      "prediction": "results/MLP/N2/seed_2026/prediction.npz",
+      "prediction_sha256": "7ee68350fb7d631e5bc19880c0cf0db8ef2aba7c7d60ecab0c04cd149e4e1e04",
+      "metadata_sha256": "14a778488ca2bede294f82629130bae76658fed8e890297939c1151c5a3cd99c",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 14.039176541213102,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "LSTM",
+      "seed": 42,
+      "prediction": "results/LSTM_family_246/evaluation/N2/overall_seed_42/prediction.npz",
+      "prediction_sha256": "71fb1e0ac498ed52bc46484a3a7178e4c44465a83253c8a214d2323ba2009c6b",
+      "metadata_sha256": "178ce420450025c7a5ef3df72cf661bf3b97bc7b28315af255e94f94b8a5aa44",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 0.1266653718971559,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "LSTM",
+      "seed": 123,
+      "prediction": "results/LSTM_family_246/evaluation/N2/overall_seed_123/prediction.npz",
+      "prediction_sha256": "4db2a6b6aaaa4ae0ef78322ad4d78842dbe03c545b91a976993699702fe68044",
+      "metadata_sha256": "1469e3ff923a299db99ea6de83307acf7a49382e6b998a5454bfdbb9979b7f7d",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 0.14066123189539778,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "LSTM",
+      "seed": 2026,
+      "prediction": "results/LSTM_family_246/evaluation/N2/overall_seed_2026/prediction.npz",
+      "prediction_sha256": "4b41b1037188ba73e8be290ecdaf1fe32e63cfc83ff5b7a9b17bb5ec4fb72d00",
+      "metadata_sha256": "08a7df46ae5a465a5bfdb2928f1924cbccfda5502c210b8c321097b5146a8c7a",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 0.12479352340242711,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "PINN",
+      "seed": 42,
+      "prediction": "results/PINN/N2/seed_42/prediction.npz",
+      "prediction_sha256": "67aad28874934befe4366731a65ed42af4d45aa73424ba107ae025cbe4f3268f",
+      "metadata_sha256": "13ea90582e1ba4797ef58df9d3029f5162e207aa0c82810e5da9eaf5e9d55270",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 0.9603234937711772,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "PINN",
+      "seed": 123,
+      "prediction": "results/PINN/N2/seed_123/prediction.npz",
+      "prediction_sha256": "290d28a12b468693deb88eafa78a18a7fad8e93e6336417028e56ba7f4894d8c",
+      "metadata_sha256": "80cdfe2d14e6d059d6cb3f002d02fa4be5d1ab67cd2fd4bce786bee1110e3552",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 0.9576540752221071,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "PINN",
+      "seed": 2026,
+      "prediction": "results/PINN/N2/seed_2026/prediction.npz",
+      "prediction_sha256": "6498a735f4425e120a8455de30914e46de0be9c7a5d5d989ae8407fd30abe002",
+      "metadata_sha256": "ed034522d039481b6b2806b6d38a830625764d93ed809be753ac44dff0fc29a4",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 0.9590911480726216,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "NeuralODE",
+      "seed": 42,
+      "prediction": "results/NeuralODE/N2/seed_42/prediction.npz",
+      "prediction_sha256": "31301918f68b564a0a3df5b6afd587436465215f73e88d6a9d73356af5b52b0c",
+      "metadata_sha256": "ef00e63d6559b5d8ae40704dcf8ac58b63486bfd67fc4dac80f46610bbbe8c7c",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 2.3287077195080412,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "NeuralODE",
+      "seed": 123,
+      "prediction": "results/NeuralODE/N2/seed_123/prediction.npz",
+      "prediction_sha256": "b510c0d1226d2e729b65074a9a06083e46ca09eed90715c7e1d71d5ae1b6a7dd",
+      "metadata_sha256": "b2c3654f56b82125facfe66a2a006554f5c25cf6bc95c016107b83092de4a3de",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 2.1967400104701893,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "NeuralODE",
+      "seed": 2026,
+      "prediction": "results/NeuralODE/N2/seed_2026/prediction.npz",
+      "prediction_sha256": "fbb83f5e6dbd186fd94ae163af499254c156eff975bb2edde8645010026c62fc",
+      "metadata_sha256": "568aba42dcb52e071a4cfb22e270bcb73b720c4f524fe702e0857f41b7dacdf1",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 2.2503401739066926,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 2,
+      "method": "SINDy_PI_custom",
+      "seed": 42,
+      "prediction": "results/SINDy_PI_custom/N2/seed_42/prediction.npz",
+      "prediction_sha256": "b3f645cd48b2184712e19496bcc38812efddc51a422b1a8ad299ea7f1ae7ef6b",
+      "metadata_sha256": "98a179cd913a213320894b54405118da10a7f640131c72caf54e5db2b9f38477",
+      "data_sha256": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+      "nrmse": 0.01138484497401189,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "MLP",
+      "seed": 42,
+      "prediction": "results/MLP/N4/seed_42/prediction.npz",
+      "prediction_sha256": "5f9fb923a92ad7031a2250a8ff5b23a6cc7141f4b0c315151738afbb30fe00d4",
+      "metadata_sha256": "525e65c6b29d9c18fa1994b23efaac124688bdfd0929aa7810d2299ff45c6cca",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 16.868188533770493,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "MLP",
+      "seed": 123,
+      "prediction": "results/MLP/N4/seed_123/prediction.npz",
+      "prediction_sha256": "ee8b7ac0ac48241f51dcf262e9041699f4edb9d485bce9a7aafb1d2d8ec697c8",
+      "metadata_sha256": "37629841ab52d7fd20ee85b3ddcf93fc27a4a5bf5338519bfc974a9fb0db1bf5",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 15.238458503801409,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "MLP",
+      "seed": 2026,
+      "prediction": "results/MLP/N4/seed_2026/prediction.npz",
+      "prediction_sha256": "cafbcc6f5f24cb70c27d60245f046f2a32cf8e9fbbf3f67c321acae7b3edf764",
+      "metadata_sha256": "23229cb98eb38bb5ec75cb23658392fcb3de8df11243f826d5b519578c25e3c6",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 14.335145476919246,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "LSTM",
+      "seed": 42,
+      "prediction": "results/LSTM_family_246/evaluation/N4/overall_seed_42/prediction.npz",
+      "prediction_sha256": "01bc95d8191fde39dbfc8f98b4131d8c1a8c82350a3151939f71dc67c169dceb",
+      "metadata_sha256": "d8a60fdf499cd953bb0792c321d417b9b528816f6e0be5b76d2f541d725b204c",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 0.5210826968346054,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "LSTM",
+      "seed": 123,
+      "prediction": "results/LSTM_family_246/evaluation/N4/overall_seed_123/prediction.npz",
+      "prediction_sha256": "61d2eebe64222ec78c7b82ea981b6c084441fa6e3fbdc317c48a5d4ec12fedd9",
+      "metadata_sha256": "8aa2fe420dcdf8cd111b6a8dfaa44a412bc4c1a162c3dd21c2f2334a5eaec9ee",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 0.5313067795071751,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "LSTM",
+      "seed": 2026,
+      "prediction": "results/LSTM_family_246/evaluation/N4/overall_seed_2026/prediction.npz",
+      "prediction_sha256": "7b1d8bd150d95afaeaea87f9e0519313aa57e862f24467b187cbc13927ae5105",
+      "metadata_sha256": "c3f71e2f63cdc354ccb092bd6d6456fbfa012114a7fe46808034e6351b7a1fe6",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 0.5351098628552807,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "PINN",
+      "seed": 42,
+      "prediction": "results/PINN/N4/seed_42/prediction.npz",
+      "prediction_sha256": "3027f5969ad848fbecb742393c622a9578314617aff9706f795fbacec0413dd3",
+      "metadata_sha256": "7a8282f9b1d16da5038f6297d644d3f081e894e5b72555ee0ad61631e2bb56e2",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 0.9581862513016676,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "PINN",
+      "seed": 123,
+      "prediction": "results/PINN/N4/seed_123/prediction.npz",
+      "prediction_sha256": "5f3e21efeac18c2ac530f7471b7043594bbc62c436b3099a79a4f02118cfe91b",
+      "metadata_sha256": "766a50e8df239be26216079e67a6d01f1b6620eaa8f8f0ede15a7a367cdecfa0",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 0.9512426529941463,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "PINN",
+      "seed": 2026,
+      "prediction": "results/PINN/N4/seed_2026/prediction.npz",
+      "prediction_sha256": "2e9ec56a13f72eacd3786c8838e6174c6a74ee98bf95e3904fe67227e4b9366a",
+      "metadata_sha256": "23a8a5d4f20f181c70a32f35cb59c3116696cf6a6a6f27ef91132f56c5055dcb",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 0.935767575567591,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "NeuralODE",
+      "seed": 42,
+      "prediction": "results/NeuralODE/N4/seed_42/prediction.npz",
+      "prediction_sha256": "63f391be24aa68045184b0f32e2feb0b2acdfac06fe431b15b7f7ac393a4368e",
+      "metadata_sha256": "4d64b8db96594258ae31d21ab68fe5187a922a602e23aaf76dece4bca9ddfcf7",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 1.1201705508740567,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "NeuralODE",
+      "seed": 123,
+      "prediction": "results/NeuralODE/N4/seed_123/prediction.npz",
+      "prediction_sha256": "9a89e6f885271c2e1c77114950d4876ee42e562c01a0938053830b81c2deb8c1",
+      "metadata_sha256": "af9340e80797b7e5a8d0d5198ad90d69f989e13b8c71a9f59b5482851cac22e2",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 1.1000304062888586,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "NeuralODE",
+      "seed": 2026,
+      "prediction": "results/NeuralODE/N4/seed_2026/prediction.npz",
+      "prediction_sha256": "c5ba73f0fd4841ccef2d0df028eec056afa09fe610f05b934e40ea9aedb64f28",
+      "metadata_sha256": "62d0f38154756dd8c0239da6e63880eba048b85c4251c63e517897a4d5b022ca",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 1.0710090018228853,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 4,
+      "method": "SINDy_PI_custom",
+      "seed": 42,
+      "prediction": "results/SINDy_PI_custom/N4/seed_42/prediction.npz",
+      "prediction_sha256": "1411ce2ed79e4fd41def7f0c4eb71f43b4ab4466dee75f7e96778a32091362ed",
+      "metadata_sha256": "270640dba7da1c391bae37ed674637f3afb4e5435ac562572c474e7450e91043",
+      "data_sha256": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+      "nrmse": 0.012616170220700901,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "MLP",
+      "seed": 42,
+      "prediction": "results/MLP/N6/seed_42/prediction.npz",
+      "prediction_sha256": "37ca45962c1334ab47129c34eed3e8d407ea17d8a98dd62c71bca6d023da6b31",
+      "metadata_sha256": "267165957c4264414b8c5e08d7a00adfa1dd9877a4af518688980a1191713d49",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 11.879829602802495,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "MLP",
+      "seed": 123,
+      "prediction": "results/MLP/N6/seed_123/prediction.npz",
+      "prediction_sha256": "13001503c04f0e57af9861ac5182ec662efcd5ff3be9df543bcc44867c580aff",
+      "metadata_sha256": "fb3b60f6baa3fc0244645ae5fd9f7a5a4b3fcb52abf752dc1618f86ffec131eb",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 12.619110776786494,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "MLP",
+      "seed": 2026,
+      "prediction": "results/MLP/N6/seed_2026/prediction.npz",
+      "prediction_sha256": "f09e5f725368d497df4e46182d1bc2c8699e2f6d2d9c65e4d788a21953c345e0",
+      "metadata_sha256": "bd248b902cf3dc71e6b0b39b5aa3ed4f1d26e13142f5b6776e568dea7f59762f",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 9.518516446354774,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "LSTM",
+      "seed": 42,
+      "prediction": "results/LSTM_family_246/evaluation/N6/overall_seed_42/prediction.npz",
+      "prediction_sha256": "1397a14b8971ee99880ef082c3b19fbc7476d930f6149a046bf1205780d05045",
+      "metadata_sha256": "410bd9000638f924cca7264c08185b2d446d56b0db8ae6ddd797e02430a4be3c",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 0.5173305506928144,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "LSTM",
+      "seed": 123,
+      "prediction": "results/LSTM_family_246/evaluation/N6/overall_seed_123/prediction.npz",
+      "prediction_sha256": "bbb227586c54e8830ef9a054867bc7cbacaccf9cefaaf6eb0e064e833d2cdf59",
+      "metadata_sha256": "021f7936931d32b2c64670476a284feab75bdbaa5fddd6e5ccf7afe4cea56f57",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 0.5549597057012067,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "LSTM",
+      "seed": 2026,
+      "prediction": "results/LSTM_family_246/evaluation/N6/overall_seed_2026/prediction.npz",
+      "prediction_sha256": "664cc98a81aac68b791f48bc578481d8bc17d58b985649a5dc9c501d4a627db8",
+      "metadata_sha256": "e8ab95f55c877bedc1f72fcac104979ad05ccf9f41b23935aeb3f8d84f381ac6",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 0.5664582017236838,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "PINN",
+      "seed": 42,
+      "prediction": "results/PINN/N6/seed_42/prediction.npz",
+      "prediction_sha256": "e83ecb08f936d52136e00963c85f90ee0fcf1471ac70072b99181f346c28d675",
+      "metadata_sha256": "ad17c2555a09141abd859873d31f34ba9c45e5ccd37b8025b8696f2c6f43c633",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 0.9559973870873522,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "PINN",
+      "seed": 123,
+      "prediction": "results/PINN/N6/seed_123/prediction.npz",
+      "prediction_sha256": "750e8c4ba89d0db884eec19e38274273968b9c19b54f381705c39adee321a413",
+      "metadata_sha256": "425a44e9240867565aabbd6864a65fafbbf2973d6ea48cb866fdce4824822271",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 0.968683593217339,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "PINN",
+      "seed": 2026,
+      "prediction": "results/PINN/N6/seed_2026/prediction.npz",
+      "prediction_sha256": "5796034f6ba375d702d0ca8a4fe070adef7a3084a0944ae850410147e4890181",
+      "metadata_sha256": "e7bfecff3f926c0cfacbc63f1ac9e51d8b5238e55b5ce03559dcc126ab655611",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 0.9667309163235375,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "NeuralODE",
+      "seed": 42,
+      "prediction": "results/NeuralODE/N6/seed_42/prediction.npz",
+      "prediction_sha256": "772ffc509e522744986f92b66fc0b9c84c986730f45724878c17708e251a0206",
+      "metadata_sha256": "91f69178fbc2f9b9ee1afd59dbf0339804be4f4fcad484eb9cfe23df2dddf7d1",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 1.1904306169956758,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "NeuralODE",
+      "seed": 123,
+      "prediction": "results/NeuralODE/N6/seed_123/prediction.npz",
+      "prediction_sha256": "572431ad1b25b62c46f74c6f63a80c06b5726fea25f80b8ccb803e1b9e78a3c0",
+      "metadata_sha256": "38462512070f6263d0b753328b08baaaa235aa51d5d0c58e5eb3121cd6d01da5",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 1.2164748221786563,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "NeuralODE",
+      "seed": 2026,
+      "prediction": "results/NeuralODE/N6/seed_2026/prediction.npz",
+      "prediction_sha256": "0dfb3c76bbea7f8c69ac7ca1b1b6339ad466376e15e6de37ce9f546c55e2e360",
+      "metadata_sha256": "b26eb6bda26f57cd1dc48d54ac51bfc9251ead3cd6c3fa1819c2a47e798dfb48",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 1.204811272353162,
+      "post_training_samples": 3000
+    },
+    {
+      "dof": 6,
+      "method": "SINDy_PI_custom",
+      "seed": 42,
+      "prediction": "results/SINDy_PI_custom/N6/seed_42/prediction.npz",
+      "prediction_sha256": "81a1534528442b1d62a82a5e1cee315f7506056468a6b981ad4cfdaa257ef005",
+      "metadata_sha256": "a5de784b2e209b546f8a548c06b8b567d0ed427af22438b453ac79d294c46f03",
+      "data_sha256": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+      "nrmse": 0.01285022317360241,
+      "post_training_samples": 3000
+    }
+  ],
+  "scope": "Author-approved follow-up after the original 2/4/8-DOF and partial LSTM results were known.",
+  "original_8dof_results_preserved": true,
+  "full_80_candidate_LSTM_search_completed": false
+}

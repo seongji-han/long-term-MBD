@@ -1,0 +1,25 @@
+case,model,train_seconds,inference_seconds,source
+SP clean,MLP,2.666599988937378,0.0006928443908691406,msd_historical/pred/single_pendulum/damped0.3_clean/MLP.joblib
+SP clean,LSTM,285.83114981651306,0.0708155632019043,msd_historical/pred/single_pendulum/damped0.3_clean/LSTM.joblib
+SP clean,PINN,23.61398196220398,0.0016579627990722656,msd_historical/pred/single_pendulum/damped0.3_clean/PINN.joblib
+SP clean,NeuralODE,1660.6162400245667,4.513695955276489,msd_historical/pred/single_pendulum/damped0.3_clean/NeuralODE.joblib
+SP clean,SINDy,3.2887890338897705,0.007194995880126953,msd_historical/pred/single_pendulum/damped0.3_clean/SINDy.joblib
+DP weak,MLP,4.463266611099243,0.0008859634399414062,msd_historical/pred/double_pendulum/moremoderate/clean/MLP.joblib
+DP weak,LSTM,391.5684549808502,0.0938112735748291,msd_historical/pred/double_pendulum/moremoderate/clean/LSTM.joblib
+DP weak,PINN,1231.1851642131805,0.006659746170043945,msd_historical/pred/double_pendulum/moremoderate/clean/PINN.joblib
+DP weak,NeuralODE,559.1270930767059,0.8042318820953369,msd_historical/pred/double_pendulum/moremoderate/clean/NeuralODE.joblib
+DP weak,SINDy,134.63220500946045,0.02734088897705078,msd_historical/pred/double_pendulum/moremoderate/clean/SINDy.joblib
+DP moderate,MLP,2.8008310794830322,0.0009148120880126953,msd_historical/pred/double_pendulum/moderate/clean/MLP.joblib
+DP moderate,LSTM,293.9756751060486,0.07444620132446289,msd_historical/pred/double_pendulum/moderate/clean/LSTM.joblib
+DP moderate,PINN,723.584851026535,0.008186817169189453,msd_historical/pred/double_pendulum/moderate/clean/PINN.joblib
+DP moderate,NeuralODE,555.1670908927917,0.8114650249481201,msd_historical/pred/double_pendulum/moderate/clean/NeuralODE.joblib
+DP moderate,SINDy,70.04894995689392,0.023781776428222656,msd_historical/pred/double_pendulum/moderate/clean/SINDy.joblib
+DP strong,MLP,2.867964029312134,0.0006868839263916016,msd_historical/pred/double_pendulum/chaotic/clean/MLP.joblib
+DP strong,LSTM,282.96937227249146,0.07251214981079102,msd_historical/pred/double_pendulum/chaotic/clean/LSTM.joblib
+DP strong,PINN,762.2132012844086,0.0048749446868896484,msd_historical/pred/double_pendulum/chaotic/clean/PINN.joblib
+DP strong,NeuralODE,537.9870252609253,0.8205709457397461,msd_historical/pred/double_pendulum/chaotic/clean/NeuralODE.joblib
+DP strong,SINDy,119.3275351524353,0.03737902641296387,msd_historical/pred/double_pendulum/chaotic/clean/SINDy.joblib
+VT,MLP,12.702322959899902,0.022716999053955078,msd_historical/pred/VT/clean/MLP.joblib
+VT,LSTM,3282.997351169586,4.099313974380493,msd_historical/pred/VT/clean/LSTM.joblib
+VT,NeuralODE,,,msd_historical/pred/VT/clean/NeuralODE_timescaled.pkl
+VT,SINDy,,,msd_historical/pred/VT/clean/Pred_SINDy.joblib

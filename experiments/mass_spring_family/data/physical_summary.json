@@ -1,0 +1,26 @@
+[
+  {
+    "dof": 2,
+    "initial_energy_per_dof": 0.9999999999999999,
+    "final_to_initial_energy": 0.36333797812739643,
+    "cubic_to_linear_force_norm_train": 0.09230015922774268,
+    "cubic_to_linear_force_norm_test": 0.07151381902276614,
+    "reference_validation_file": "data/chain_N2_validation.json"
+  },
+  {
+    "dof": 4,
+    "initial_energy_per_dof": 1.0,
+    "final_to_initial_energy": 0.3640477957053003,
+    "cubic_to_linear_force_norm_train": 0.06075774825101927,
+    "cubic_to_linear_force_norm_test": 0.05581329742558581,
+    "reference_validation_file": "data/chain_N4_validation.json"
+  },
+  {
+    "dof": 8,
+    "initial_energy_per_dof": 1.0,
+    "final_to_initial_energy": 0.36628834791262393,
+    "cubic_to_linear_force_norm_train": 0.06596966424035373,
+    "cubic_to_linear_force_norm_test": 0.06222642955581343,
+    "reference_validation_file": "data/chain_N8_validation.json"
+  }
+]

@@ -1,0 +1,513 @@
+{
+  "reason": "Unselected candidate weights are omitted; all selected model weights, completed candidate summaries, and full training histories are retained.",
+  "files": [
+    {
+      "path": "results/MLP/N2/trials/d2_w128_lr5e-04_s42/checkpoint.pt",
+      "bytes": 78325
+    },
+    {
+      "path": "results/MLP/N2/trials/d4_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 65013
+    },
+    {
+      "path": "results/MLP/N2/trials/d2_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 11893
+    },
+    {
+      "path": "results/MLP/N2/trials/d2_w256_lr1e-03_s42/checkpoint.pt",
+      "bytes": 281653
+    },
+    {
+      "path": "results/MLP/N2/trials/d4_w128_lr1e-03_s42/checkpoint.pt",
+      "bytes": 218357
+    },
+    {
+      "path": "results/MLP/N2/trials/d4_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 25205
+    },
+    {
+      "path": "results/MLP/N2/trials/d2_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 25845
+    },
+    {
+      "path": "results/MLP/N2/trials/d4_w64_lr1e-03_s2026/checkpoint.pt",
+      "bytes": 65013
+    },
+    {
+      "path": "results/MLP/N2/trials/d4_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 25205
+    },
+    {
+      "path": "results/MLP/N2/trials/d4_w256_lr1e-03_s42/checkpoint.pt",
+      "bytes": 820021
+    },
+    {
+      "path": "results/MLP/N2/trials/d2_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 25845
+    },
+    {
+      "path": "results/MLP/N2/trials/d4_w128_lr5e-04_s42/checkpoint.pt",
+      "bytes": 218357
+    },
+    {
+      "path": "results/MLP/N2/trials/d4_w64_lr1e-03_s123/checkpoint.pt",
+      "bytes": 65013
+    },
+    {
+      "path": "results/MLP/N2/trials/d4_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 65013
+    },
+    {
+      "path": "results/MLP/N2/trials/d2_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 11893
+    },
+    {
+      "path": "results/MLP/N2/trials/d2_w256_lr5e-04_s42/checkpoint.pt",
+      "bytes": 281653
+    },
+    {
+      "path": "results/MLP/N2/trials/d2_w128_lr1e-03_s42/checkpoint.pt",
+      "bytes": 78325
+    },
+    {
+      "path": "results/MLP/N4/trials/d2_w128_lr5e-04_s42/checkpoint.pt",
+      "bytes": 79413
+    },
+    {
+      "path": "results/MLP/N4/trials/d4_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 65589
+    },
+    {
+      "path": "results/MLP/N4/trials/d2_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 12213
+    },
+    {
+      "path": "results/MLP/N4/trials/d2_w256_lr1e-03_s42/checkpoint.pt",
+      "bytes": 283701
+    },
+    {
+      "path": "results/MLP/N4/trials/d4_w128_lr1e-03_s42/checkpoint.pt",
+      "bytes": 219445
+    },
+    {
+      "path": "results/MLP/N4/trials/d4_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 25525
+    },
+    {
+      "path": "results/MLP/N4/trials/d2_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 26421
+    },
+    {
+      "path": "results/MLP/N4/trials/d4_w64_lr1e-03_s2026/checkpoint.pt",
+      "bytes": 65589
+    },
+    {
+      "path": "results/MLP/N4/trials/d4_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 25525
+    },
+    {
+      "path": "results/MLP/N4/trials/d4_w256_lr1e-03_s42/checkpoint.pt",
+      "bytes": 822133
+    },
+    {
+      "path": "results/MLP/N4/trials/d2_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 26421
+    },
+    {
+      "path": "results/MLP/N4/trials/d4_w128_lr5e-04_s42/checkpoint.pt",
+      "bytes": 219445
+    },
+    {
+      "path": "results/MLP/N4/trials/d4_w64_lr1e-03_s123/checkpoint.pt",
+      "bytes": 65589
+    },
+    {
+      "path": "results/MLP/N4/trials/d4_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 65589
+    },
+    {
+      "path": "results/MLP/N4/trials/d2_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 12213
+    },
+    {
+      "path": "results/MLP/N4/trials/d2_w256_lr5e-04_s42/checkpoint.pt",
+      "bytes": 283701
+    },
+    {
+      "path": "results/MLP/N4/trials/d2_w128_lr1e-03_s42/checkpoint.pt",
+      "bytes": 79413
+    },
+    {
+      "path": "results/MLP/N6/trials/d2_w128_lr5e-04_s42/checkpoint.pt",
+      "bytes": 80501
+    },
+    {
+      "path": "results/MLP/N6/trials/d4_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 66165
+    },
+    {
+      "path": "results/MLP/N6/trials/d2_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 12533
+    },
+    {
+      "path": "results/MLP/N6/trials/d2_w256_lr1e-03_s42/checkpoint.pt",
+      "bytes": 285813
+    },
+    {
+      "path": "results/MLP/N6/trials/d4_w128_lr1e-03_s42/checkpoint.pt",
+      "bytes": 220533
+    },
+    {
+      "path": "results/MLP/N6/trials/d4_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 25845
+    },
+    {
+      "path": "results/MLP/N6/trials/d2_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 26997
+    },
+    {
+      "path": "results/MLP/N6/trials/d4_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 25845
+    },
+    {
+      "path": "results/MLP/N6/trials/d4_w256_lr1e-03_s42/checkpoint.pt",
+      "bytes": 824245
+    },
+    {
+      "path": "results/MLP/N6/trials/d2_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 26997
+    },
+    {
+      "path": "results/MLP/N6/trials/d4_w128_lr5e-04_s42/checkpoint.pt",
+      "bytes": 220533
+    },
+    {
+      "path": "results/MLP/N6/trials/d4_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 66165
+    },
+    {
+      "path": "results/MLP/N6/trials/d2_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 12533
+    },
+    {
+      "path": "results/MLP/N6/trials/d2_w256_lr5e-04_s42/checkpoint.pt",
+      "bytes": 285813
+    },
+    {
+      "path": "results/MLP/N6/trials/d2_w128_lr1e-03_s42/checkpoint.pt",
+      "bytes": 80501
+    },
+    {
+      "path": "results/NeuralODE/N2/trials/d2_w128_lr5e-04_s42/best.pt",
+      "bytes": 75441
+    },
+    {
+      "path": "results/NeuralODE/N2/trials/d4_w128_lr1e-03_s42/best.pt",
+      "bytes": 208341
+    },
+    {
+      "path": "results/NeuralODE/N2/trials/d2_w64_lr5e-04_s42/best.pt",
+      "bytes": 22705
+    },
+    {
+      "path": "results/NeuralODE/N2/trials/d2_w64_lr1e-03_s42/best.pt",
+      "bytes": 22705
+    },
+    {
+      "path": "results/NeuralODE/N2/trials/d4_w128_lr5e-04_s42/best.pt",
+      "bytes": 208341
+    },
+    {
+      "path": "results/NeuralODE/N2/trials/d4_w64_lr1e-03_s42/best.pt",
+      "bytes": 56789
+    },
+    {
+      "path": "results/NeuralODE/N2/trials/d2_w128_lr1e-03_s42/best.pt",
+      "bytes": 75441
+    },
+    {
+      "path": "results/NeuralODE/N4/trials/d2_w128_lr5e-04_s42/best.pt",
+      "bytes": 81585
+    },
+    {
+      "path": "results/NeuralODE/N4/trials/d4_w64_lr5e-04_s42/best.pt",
+      "bytes": 59861
+    },
+    {
+      "path": "results/NeuralODE/N4/trials/d4_w128_lr1e-03_s42/best.pt",
+      "bytes": 214485
+    },
+    {
+      "path": "results/NeuralODE/N4/trials/d2_w64_lr5e-04_s42/best.pt",
+      "bytes": 25777
+    },
+    {
+      "path": "results/NeuralODE/N4/trials/d2_w64_lr1e-03_s42/best.pt",
+      "bytes": 25777
+    },
+    {
+      "path": "results/NeuralODE/N4/trials/d4_w64_lr1e-03_s42/best.pt",
+      "bytes": 59861
+    },
+    {
+      "path": "results/NeuralODE/N4/trials/d2_w128_lr1e-03_s42/best.pt",
+      "bytes": 81585
+    },
+    {
+      "path": "results/NeuralODE/N6/trials/d2_w128_lr5e-04_s42/best.pt",
+      "bytes": 87793
+    },
+    {
+      "path": "results/NeuralODE/N6/trials/d4_w64_lr5e-04_s42/best.pt",
+      "bytes": 62997
+    },
+    {
+      "path": "results/NeuralODE/N6/trials/d4_w128_lr1e-03_s42/best.pt",
+      "bytes": 220693
+    },
+    {
+      "path": "results/NeuralODE/N6/trials/d2_w64_lr5e-04_s42/best.pt",
+      "bytes": 28913
+    },
+    {
+      "path": "results/NeuralODE/N6/trials/d2_w64_lr1e-03_s42/best.pt",
+      "bytes": 28913
+    },
+    {
+      "path": "results/NeuralODE/N6/trials/d4_w64_lr1e-03_s42/best.pt",
+      "bytes": 62997
+    },
+    {
+      "path": "results/NeuralODE/N6/trials/d2_w128_lr1e-03_s42/best.pt",
+      "bytes": 87793
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d4_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 478773
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d4_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 126709
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d2_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 207797
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d2_w50_lr5e-03_s42/checkpoint.pt",
+      "bytes": 131781
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d4_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 128053
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d2_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 210421
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d2_w50_lr5e-03_s42/checkpoint.pt",
+      "bytes": 129733
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d2_w128_lr5e-03_s42/checkpoint.pt",
+      "bytes": 809605
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d4_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 476149
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d2_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 57013
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d2_w64_lr5e-03_s42/checkpoint.pt",
+      "bytes": 210565
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d4_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 476149
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d2_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 57013
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d2_w50_lr1e-03_s42/checkpoint.pt",
+      "bytes": 129733
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d4_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 128053
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d2_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 210421
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d2_w128_lr5e-03_s42/checkpoint.pt",
+      "bytes": 804421
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d2_w32_lr5e-03_s42/checkpoint.pt",
+      "bytes": 57157
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d4_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 126709
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d2_w32_lr5e-03_s42/checkpoint.pt",
+      "bytes": 58501
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N2_l20_d2_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 207797
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d4_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 478773
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d2_w50_lr1e-03_s42/checkpoint.pt",
+      "bytes": 131781
+    },
+    {
+      "path": "results/LSTM_expanded/trials/N4_l20_d2_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 58293
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d4_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 129613
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d2_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 213173
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d4_w64_lr5e-04_s42/checkpoint.pt",
+      "bytes": 481613
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d2_w32_lr1e-03_s42/checkpoint.pt",
+      "bytes": 59829
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d2_w50_lr5e-03_s42/checkpoint.pt",
+      "bytes": 133813
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d2_w128_lr5e-03_s42/checkpoint.pt",
+      "bytes": 814789
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d2_w32_lr5e-03_s42/checkpoint.pt",
+      "bytes": 59829
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d4_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 481613
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d2_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 59829
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d2_w50_lr1e-03_s42/checkpoint.pt",
+      "bytes": 133813
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d4_w32_lr5e-04_s42/checkpoint.pt",
+      "bytes": 129613
+    },
+    {
+      "path": "results/LSTM_family_246/trials/N6_l20_d2_w64_lr1e-03_s42/checkpoint.pt",
+      "bytes": 213173
+    },
+    {
+      "path": "results/PINN/N2/trials/d5_w32_lr1e-03_s42/best.pt",
+      "bytes": 39103
+    },
+    {
+      "path": "results/PINN/N2/trials/d3_w64_lr5e-04_s42/best.pt",
+      "bytes": 71949
+    },
+    {
+      "path": "results/PINN/N2/trials/d3_w32_lr1e-03_s42/best.pt",
+      "bytes": 21261
+    },
+    {
+      "path": "results/PINN/N2/trials/d5_w64_lr1e-03_s42/best.pt",
+      "bytes": 139455
+    },
+    {
+      "path": "results/PINN/N2/trials/d3_w32_lr5e-04_s42/best.pt",
+      "bytes": 21261
+    },
+    {
+      "path": "results/PINN/N2/trials/d5_w32_lr5e-04_s42/best.pt",
+      "bytes": 39103
+    },
+    {
+      "path": "results/PINN/N2/trials/d3_w64_lr1e-03_s42/best.pt",
+      "bytes": 71949
+    },
+    {
+      "path": "results/PINN/N4/trials/d3_w64_lr5e-04_s42/best.pt",
+      "bytes": 72973
+    },
+    {
+      "path": "results/PINN/N4/trials/d5_w64_lr5e-04_s42/best.pt",
+      "bytes": 140479
+    },
+    {
+      "path": "results/PINN/N4/trials/d3_w32_lr1e-03_s42/best.pt",
+      "bytes": 21773
+    },
+    {
+      "path": "results/PINN/N4/trials/d5_w64_lr1e-03_s42/best.pt",
+      "bytes": 140479
+    },
+    {
+      "path": "results/PINN/N4/trials/d3_w32_lr5e-04_s42/best.pt",
+      "bytes": 21773
+    },
+    {
+      "path": "results/PINN/N4/trials/d5_w32_lr5e-04_s42/best.pt",
+      "bytes": 39615
+    },
+    {
+      "path": "results/PINN/N4/trials/d3_w64_lr1e-03_s42/best.pt",
+      "bytes": 72973
+    },
+    {
+      "path": "results/PINN/N6/trials/d5_w32_lr1e-03_s42/best.pt",
+      "bytes": 40127
+    },
+    {
+      "path": "results/PINN/N6/trials/d3_w64_lr5e-04_s42/best.pt",
+      "bytes": 73997
+    },
+    {
+      "path": "results/PINN/N6/trials/d5_w64_lr5e-04_s42/best.pt",
+      "bytes": 141503
+    },
+    {
+      "path": "results/PINN/N6/trials/d3_w32_lr1e-03_s42/best.pt",
+      "bytes": 22285
+    },
+    {
+      "path": "results/PINN/N6/trials/d3_w32_lr5e-04_s42/best.pt",
+      "bytes": 22285
+    },
+    {
+      "path": "results/PINN/N6/trials/d5_w32_lr5e-04_s42/best.pt",
+      "bytes": 40127
+    },
+    {
+      "path": "results/PINN/N6/trials/d3_w64_lr1e-03_s42/best.pt",
+      "bytes": 73997
+    }
+  ]
+}

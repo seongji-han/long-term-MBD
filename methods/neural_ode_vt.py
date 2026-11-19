@@ -12,11 +12,10 @@ from tqdm import tqdm
 import pickle, copy, joblib
 
 
-
 class RK4Solver:
     @staticmethod
     def solve(func: nn.Module, t: float, dt: float, y: torch.Tensor) -> torch.Tensor:
-        """Runge-Kutta 4차 방법으로 ODE를 풉니다."""
+
         k1 = dt * func(t, y)
         k2 = dt * func(t + dt/2, y + k1/2)
         k3 = dt * func(t + dt/2, y + k2/2)
@@ -33,7 +32,7 @@ class NeuralODE(nn.Module):
         solution[0] = y0
 
         if training:
-            # Assume y0 has shape (batch, ...)
+
             for i in range(y0.shape[0]):
                 y_current = y0[i]
                 for j in range(1, len(t)):
@@ -52,7 +51,7 @@ class NeuralODE(nn.Module):
         return solution
 
 class ODEFunc(nn.Module):
-    def __init__(self, hidden_dim: int = 256):  # hidden_dim를 128로 증가
+    def __init__(self, hidden_dim: int = 256):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(6, hidden_dim),
@@ -82,9 +81,7 @@ class DataLoader:
     def load_data(data_path: str, config: dict) -> Tuple[torch.Tensor, ...]:
         data_path = Path(data_path)
 
-        # config['data_acc_ind'] contains the acceleration indices in the
-        # original nine-column VT data. Neural ODE is trained on each
-        # acceleration and its preceding velocity.
+
         state_indices = [
             index
             for acc_index in config['data_acc_ind']
@@ -106,7 +103,7 @@ class DataLoader:
 
             time = torch.tensor(time.reshape(-1, 1), dtype=torch.float32)
             data = torch.tensor(data, dtype=torch.float32)
-            
+
             combined = torch.cat((time, data), dim=1)
             sorted_data = combined[combined[:, 0].argsort()]
             combined_state_indices = [index + 1 for index in state_indices]
@@ -122,14 +119,12 @@ class DataLoader:
     def get_batch(data: torch.Tensor, time: torch.Tensor, batch_size: int = 128, batch_time: int = 20) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         data_length = len(data) - batch_time
         start_indices = np.random.choice(data_length, batch_size, replace=False)
-        
+
         batch_y0 = data[start_indices]
         batch_t = time[:batch_time]
         batch_y = torch.stack([data[idx:idx+batch_time] for idx in start_indices], dim=1)
-        
+
         return batch_y0, batch_t, batch_y
-
-
 
 
 class Trainer:
@@ -138,13 +133,13 @@ class Trainer:
         self.optimizer = optimizer
         self.save_path = Path(save_path)
         self.save_path.parent.mkdir(parents=True, exist_ok=True)
-        
-    def train(self, data_train: torch.Tensor, time_train: torch.Tensor, 
-              data_valid: torch.Tensor, time_valid: torch.Tensor, 
+
+    def train(self, data_train: torch.Tensor, time_train: torch.Tensor,
+              data_valid: torch.Tensor, time_valid: torch.Tensor,
               n_iterations: int, batch_size: int, batch_time: int) -> List[float]:
         best_valid_loss = float('inf')
         loss_history = []
-        
+
         for iter in tqdm(range(n_iterations + 1)):
             self.optimizer.zero_grad()
             batch_y0, batch_t, batch_y = DataLoader.get_batch(
@@ -156,20 +151,20 @@ class Trainer:
             pred_y = self.model(batch_y0, batch_t, RK4Solver, training=False)
             loss = torch.mean(torch.square(pred_y - batch_y))
             loss.backward()
-            # Gradient clipping 추가
+
             torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
             self.optimizer.step()
             loss_history.append(loss.item())
-            
+
             if iter % 10 == 0:
                 with torch.no_grad():
                     pred_y_train = self.model(data_train[0], time_train, RK4Solver, training=False)
                     pred_y_valid = self.model(data_valid[0], time_valid, RK4Solver, training=False)
                     train_loss = torch.mean(torch.abs(pred_y_train - data_train))
                     valid_loss = torch.mean(torch.abs(pred_y_valid - data_valid))
-                    
+
                     print(f'Iter {iter:04d} | Train Loss {train_loss:.6f}, Valid Loss {valid_loss:.6f}')
-                    
+
                     if valid_loss < best_valid_loss:
                         best_valid_loss = valid_loss
                         torch.save(self.model.state_dict(), self.save_path)
@@ -184,12 +179,12 @@ def Train_NeuralODE(_Input, _Output, _Time, config, paths):
         paths['data'],
         config,
     )
-    
+
     node = NeuralODE(ODEFunc(hidden_dim=config['hidden_dim']))
     best_model_path = Path(paths['model']) / f"MBD_VT_model_vel_acc_{noise_level_str}.pth"
     optimizer = optim.Adam(node.parameters(), lr=config['lr'])
     trainer = Trainer(node, optimizer, best_model_path)
-    
+
     loss_history = trainer.train(
         data_train,
         time_train,
@@ -200,25 +195,25 @@ def Train_NeuralODE(_Input, _Output, _Time, config, paths):
         batch_time=config['batch_time'],
     )
 
-    node.load_state_dict(torch.load(best_model_path))
+    node.load_state_dict(torch.load(best_model_path, map_location='cpu'))
     with torch.no_grad():
         pred_y_test = node(data_test[0].unsqueeze(0), time_test, RK4Solver, training=False)
         pred_y_test = pred_y_test.squeeze(1)
         print("Prediction shape (normalized):", pred_y_test.shape)
-    
+
     scaler_path = Path(paths['data']) / f'scaler.pkl'
     scaler_dict = joblib.load(scaler_path)
-    scaler_vel = scaler_dict['Vel']  # 예: {'method': 'z-score', 'mean': ..., 'std': ...}
+    scaler_vel = scaler_dict['Vel']
     scaler_acc = scaler_dict['Acc']
-    
+
     pred_vel = pred_y_test[:, [0, 2, 4]]
     pred_acc = pred_y_test[:, [1, 3, 5]]
-    
+
     std_vel = torch.tensor(scaler_vel['std'], dtype=pred_y_test.dtype, device=pred_y_test.device)
     mean_vel = torch.tensor(scaler_vel['mean'], dtype=pred_y_test.dtype, device=pred_y_test.device)
     std_acc = torch.tensor(scaler_acc['std'], dtype=pred_y_test.dtype, device=pred_y_test.device)
     mean_acc = torch.tensor(scaler_acc['mean'], dtype=pred_y_test.dtype, device=pred_y_test.device)
-    
+
     pred_vel_orig = pred_vel * std_vel + mean_vel
     pred_acc_orig = pred_acc * std_acc + mean_acc
 
@@ -238,15 +233,15 @@ def Train_NeuralODE(_Input, _Output, _Time, config, paths):
 
     true_vel = data_test[:, [0, 2, 4]]
     true_acc = data_test[:, [1, 3, 5]]
-    
+
     std_vel_true = torch.tensor(scaler_vel['std'], dtype=data_test.dtype, device=data_test.device)
     mean_vel_true = torch.tensor(scaler_vel['mean'], dtype=data_test.dtype, device=data_test.device)
     std_acc_true = torch.tensor(scaler_acc['std'], dtype=data_test.dtype, device=data_test.device)
     mean_acc_true = torch.tensor(scaler_acc['mean'], dtype=data_test.dtype, device=data_test.device)
-    
+
     true_vel_orig = true_vel * std_vel_true + mean_vel_true
     true_acc_orig = true_acc * std_acc_true + mean_acc_true
-    
+
     true_data_restored = data_test.clone()
     true_data_restored[:, 0] = true_vel_orig[:, 0]
     true_data_restored[:, 1] = true_acc_orig[:, 0]
@@ -254,7 +249,7 @@ def Train_NeuralODE(_Input, _Output, _Time, config, paths):
     true_data_restored[:, 3] = true_acc_orig[:, 1]
     true_data_restored[:, 4] = true_vel_orig[:, 2]
     true_data_restored[:, 5] = true_acc_orig[:, 2]
-    
+
     mse = torch.mean((true_data_restored - pred_y_restored) ** 2)
     rmse = torch.sqrt(mse)
     mean_abs_true = torch.mean(torch.abs(true_data_restored))
@@ -275,5 +270,5 @@ def Train_NeuralODE(_Input, _Output, _Time, config, paths):
 
     avg_corr = sum(correlations) / len(correlations)
     print(f"Average correlation coefficient: {avg_corr:.4f}")
-    
+
     return loss_history, [], node

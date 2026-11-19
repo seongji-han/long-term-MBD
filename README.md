@@ -16,72 +16,72 @@ Hee-Sun Choi<sup>1</sup>, Min-Jae Jung<sup>2</sup>, Seok-Hee Han<sup>2</sup>, Hy
 
 ---
 
-This repository provides the supporting code, datasets, and RecurDyn model for the paper above. Five data-driven modeling methods are trained on three multibody dynamics benchmarks through a single shared pipeline, using identical splits, identical preprocessing, and identical output format, so that their long-term behavior can be compared on equal footing. The test split extends beyond the training time window, and that extrapolation region is what the study measures.
+This repository provides the supporting code, datasets, and RecurDyn model for the paper above. Five data-driven modeling methods are compared on the original pendulum and transmission benchmarks, and on an added nonlinear mass–spring family with 2, 4, and 6 degrees of freedom. The test interval extends beyond the training window.
 
 ## Benchmarks
 
 | Example | Description | Variants |
 |---|---|---|
 | `single_pendulum` | Damped single pendulum (`c = 0.3`) | `clean`, `noise10%` … `noise40%` |
-| `double_pendulum` | Double pendulum, clean data | `weak`, `moderate`, `strong` chaoticity |
+| `double_pendulum` | Double pendulum, clean data | `weak`, `moderate`, `strong` |
 | `VT` | Transmission vibration system, 3-DOF acceleration response | `clean` |
+| mass–spring family | Nonlinear chain with the same coefficients and local coupling | 2, 4, and 6 DOF |
+
+The mass–spring comparison is in [experiments/mass_spring_family/](experiments/mass_spring_family/). Its settings are in `protocol.json`.
 
 ## Methods
 
-`MLP`, `LSTM`, `PINN` (DeepXDE), `SINDy` (SINDy-PI), and `NeuralODE` (explicit RK4, one variant per benchmark). See [methods/](methods/). PINN is not applied to `VT`.
+`MLP`, `LSTM`, `PINN` (DeepXDE), `SINDy` (SINDy-PI), and `NeuralODE` (explicit RK4). See [methods/](methods/). PINN is not applied to `VT`.
+
+On the original benchmarks, LSTM predicts the next acceleration from the previous 20 observed accelerations, and SINDy-PI uses measured states with a past-only derivative estimate. MLP maps time to acceleration. Neural ODE integrates from the initial state.
+
+For the mass–spring family, training covers 0–5 s at 0.005 s. Midpoint validation stays inside that interval. The reported acceleration NRMSE uses the 3,000 samples with t > 5 s through 20 s. Neural results are the mean and sample standard deviation over seeds 42, 123, and 2026. SINDy-PI is a single deterministic fit. MLP reads time and returns acceleration. LSTM uses the previous 20 measured accelerations at every step. PINN evaluates a displacement network trained on the equation residual and differentiates it for acceleration. Neural ODE integrates the initial state [q, v, a] without later observations. SINDy-PI evaluates learned local spring and damping terms from the previous measured positions and velocities, without an online derivative feature. LSTM uses the same 13 completed candidates at each DOF; the selected settings are 2×64 with learning rate 0.005 for 2 and 6 DOF, and 2×32 with learning rate 0.001 for 4 DOF. MLP, PINN, and Neural ODE use 16, 8, and 8 candidates. Selection keeps the smallest network within 1% of the best validation score. A broader 80-candidate LSTM search was stopped before completion.
 
 ## Requirements
 
-```
-python >= 3.9
-numpy  scipy  matplotlib  scikit-learn  tqdm  joblib  torch
-pysindy    # only for Method = 'SINDy'
-deepxde    # only for Method = 'PINN'
-```
+Python 3.12. Install the pinned packages in [requirements.txt](requirements.txt):
 
-`pysindy` and `deepxde` are imported lazily, so they are not needed unless those methods are selected.
+```
+numpy  scipy  matplotlib  scikit-learn  tqdm  joblib  torch  torchdiffeq
+pysindy    # Method = 'SINDy'
+deepxde    # Method = 'PINN'
+PyWavelets # transmission wavelet figures
+```
 
 ## Usage
 
-Pick the benchmark and method by changing the two index selectors near the bottom of [run.py](run.py):
-
-```python
-Example = { 0: 'single_pendulum_clean', ..., 8: 'VT_clean' }[0]   # <- change this index
-Method  = { 0: 'MLP', 1: 'LSTM', 2: 'PINN', 3: 'SINDy', 4: 'NeuralODE' }[0]
-```
-
-Then run from the repository root (all paths are relative to it):
+From the repository root:
 
 ```bash
-python run.py
+python run.py --task check
+python run.py --task train --example single_pendulum_clean --method MLP
+python run.py --task metrics
 ```
 
-Seeds are fixed for reproducibility. If a dataset's `.txt` files are missing, the matching generator in [data/data_creation/](data/data_creation/) regenerates them automatically.
+`--task` accepts `check`, `train`, `figures`, `metrics`, `learning-history`, `timings`, `lstm-autonomous`, `sindy-autonomous`, `sindy-refit`, and `lyapunov`. The default is `check`, which only loads the original datasets. `--example` is one of the nine original cases, from `single_pendulum_clean` through `VT_clean`.
 
-## Outputs
+Saved training outputs are written under `results/` and are not included in this repository.
 
-Written to directories mirroring the `data/` layout:
+The mass–spring entry point is `experiments/mass_spring_family/run.py`, with tasks `verify`, `replay`, and `summary`. Those tasks read saved predictions and checkpoints under `results/`, which are not in this repository. The manuscript figures can be redrawn from the included plot inputs:
 
+```bash
+python experiments/mass_spring_family/evaluation/plot_v2_family.py --output-dir figures
 ```
-model/<example>/<variant>/<Method>.pt        trained weights (best validation loss)
-pred/<example>/<variant>/<Method>.joblib     predictions, losses, timings, config
-fig/<example>/<variant>/                     figures
-```
-
-The `.joblib` bundle contains `pred`, `input`, `output`, `time`, `config`, `train_loss`, `valid_loss`, `train_time`, and `infer_time`, which is enough to redraw any figure without retraining.
 
 ## Layout
 
 ```
-run.py              entry point: pick example + method, train, save
+run.py              original benchmarks: check, train, figures, and diagnostics
 config.py           physical parameters and hyperparameters per (example, method)
 data_loader.py      dataset loading, splitting, per-method preprocessing
 methods/            trainers, dispatched by get_trainer()
-data/               benchmark datasets + generators in data_creation/
+evaluation/         figure, metric, timing, and learning-history scripts
+experiments/        autonomous checks, SINDy refit, Lyapunov, and the mass–spring family
+data/               benchmark datasets and generators in data_creation/
 ```
 
 ## Data notes
 
-- Pendulum data is generated from the governing ODEs and fully reproducible; noise is additive Gaussian, scaled as a percentage of peak amplitude.
-- `VT` data comes from a multibody simulation of [Vibrating_transmission.rdyn](data/data_creation/Vibrating_transmission.rdyn), a RecurDyn 2025 model. The raw `VT_Dense_PointA_{Pos,Vel,Acc}.csv` exports are included; `scaler*.pkl` stores the z-score parameters for mapping predictions back to physical units.
-- `*_widertimerange` VT splits cover a longer extrapolation horizon.
+- Pendulum data is generated from the governing ODEs. Noise is additive Gaussian, scaled as a percentage of peak amplitude.
+- `VT` data comes from a multibody simulation of [Vibrating_transmission.rdyn](data/data_creation/Vibrating_transmission.rdyn), a RecurDyn 2025 model. The raw `VT_Dense_PointA_{Pos,Vel,Acc}.csv` exports are included.
+- Mass–spring reference metadata is under `experiments/mass_spring_family/data/`.

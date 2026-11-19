@@ -1,4 +1,3 @@
-
 import os
 import time
 
@@ -8,29 +7,27 @@ import torch.nn as nn
 
 
 class MLP(nn.Module):
-    """개선된 MLP 모델"""
+
     def __init__(self, input_size, hidden_sizes, output_size, dropout_rate=0.1):
         super(MLP, self).__init__()
-    
+
         layers = []
         prev_size = input_size
         for hidden_size in hidden_sizes:
             layers.extend([
                 nn.Linear(prev_size, hidden_size),
-                # nn.ReLU(),
+
                 nn.ELU(),
                 nn.BatchNorm1d(hidden_size),
                 nn.Dropout(dropout_rate)
             ])
             prev_size = hidden_size
-        
+
         layers.append(nn.Linear(prev_size, output_size))
         self.network = nn.Sequential(*layers)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.network(x)
-
-
 
 
 def Train_MLP(Input, Output, Time, config, paths):
@@ -75,11 +72,11 @@ def Train_MLP(Input, Output, Time, config, paths):
         train_losses.append(train_loss.item())
         valid_losses.append(valid_loss.item())
 
-        ### Learning rate 조정
+
         scheduler.step(valid_loss)
         current_lr = scheduler.get_last_lr()[0]
 
-        ### Early stopping
+
         if valid_loss < best_valid_loss:
             best_valid_loss = valid_loss
             torch.save(model.state_dict(), best_model_name)
@@ -93,17 +90,16 @@ def Train_MLP(Input, Output, Time, config, paths):
                         f'Train Loss: {train_loss:.6f}, Validation Loss: {valid_loss:.6f}')
 
     end_time = time.time()
-    ####################################################################
-    ### Load the best model and save the predictions for test dataset
-    ###################################################################
-    model.load_state_dict(torch.load(best_model_name))
+
+
+    model.load_state_dict(torch.load(best_model_name, map_location='cpu'))
     x, y = Input['test'], Output['test']
 
     infer_time = time.time()
     Pred = model(torch.FloatTensor(x)).data.cpu().numpy()
     infer_time = time.time() - infer_time
 
-    if os.path.exists(paths['data'] + 'scaler.pkl'): 
+    if os.path.exists(paths['data'] + 'scaler.pkl'):
         scaler_dict = joblib.load(paths['data'] + 'scaler.pkl')
         scaler = scaler_dict['Acc']
         y = y*(scaler['std'] + 1e-8) + scaler['mean']

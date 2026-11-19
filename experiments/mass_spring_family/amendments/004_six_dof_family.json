@@ -1,0 +1,124 @@
+{
+  "recorded_at": "2026-11-19T05:12:01.017329+00:00",
+  "author_request": "Add six-degree-of-freedom nonlinear mass-spring case to compare2,4,6. Prior8DOFresultsretained.",
+  "scope": [
+    2,
+    4,
+    6
+  ],
+  "new_reference_case": 6,
+  "provenance": "6DOF requested after2/4/8 initial results and partial expanded LSTM evaluation were known. Scope and settings fixed before6DOFresults.",
+  "prior_results_preserved": true,
+  "original_full_expanded_search_remains_stopped": true,
+  "physical_parameters_and_initialization": "Unchanged system.py PARAMETERS and fixedlength8randomvectorprefix normalizedto1JperDOF; onlyallow6DOF.",
+  "time": {
+    "dt": 0.005,
+    "train_end": 5.0,
+    "test_end": 20.0,
+    "validation": "midpointgridwithin0\u20135",
+    "primary_score": "t > 5"
+  },
+  "new_methods": [
+    "MLP",
+    "LSTM",
+    "PINN",
+    "NeuralODE",
+    "SINDy_PI_custom"
+  ],
+  "LSTM": {
+    "configs": [
+      {
+        "depth": 2,
+        "width": 32,
+        "lr": 0.0005
+      },
+      {
+        "depth": 2,
+        "width": 32,
+        "lr": 0.001
+      },
+      {
+        "depth": 2,
+        "width": 32,
+        "lr": 0.005
+      },
+      {
+        "depth": 2,
+        "width": 50,
+        "lr": 0.001
+      },
+      {
+        "depth": 2,
+        "width": 50,
+        "lr": 0.005
+      },
+      {
+        "depth": 2,
+        "width": 64,
+        "lr": 0.0005
+      },
+      {
+        "depth": 2,
+        "width": 64,
+        "lr": 0.001
+      },
+      {
+        "depth": 2,
+        "width": 64,
+        "lr": 0.005
+      },
+      {
+        "depth": 2,
+        "width": 128,
+        "lr": 0.005
+      },
+      {
+        "depth": 4,
+        "width": 32,
+        "lr": 0.0005
+      },
+      {
+        "depth": 4,
+        "width": 32,
+        "lr": 0.001
+      },
+      {
+        "depth": 4,
+        "width": 64,
+        "lr": 0.0005
+      },
+      {
+        "depth": 4,
+        "width": 64,
+        "lr": 0.001
+      }
+    ],
+    "epochs": 2000,
+    "batch_size": 32,
+    "window": 20,
+    "common_validation_start_index": 80,
+    "selection": "Smallestparametercount within1%relativeofminimumvalidationNRMSE; no test selection",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "existing_N2_N4_selection_fixed": {
+      "2": {
+        "depth": 2,
+        "width": 64,
+        "lr": 0.005
+      },
+      "4": {
+        "depth": 2,
+        "width": 32,
+        "lr": 0.001
+      }
+    },
+    "existing_N2_N4_action": "Repeat fixedselectedstructure atseeds123and2026; noarchitecturesearch",
+    "source_partial_selection_sha256": "c99a7070a396bd97585dc23c66ed23fbdd84171ed9b0402daf22d069abc1410c"
+  },
+  "other_neural_grids": "MLP originalprotocolplusamendment001 widths128/256; PINNandNeuralODE originalprotocolunchanged; eachselectedmodelthree seeds42/123/2026.",
+  "SINDy": "Actualpysindy.SINDyPI withsame locallycustomizedmechanicalcandidate ruleandsettingsasamendment002; no threshold/librarytuning",
+  "manuscripts": "No manuscript or response edits during this experimental stage."
+}

@@ -1,0 +1,61 @@
+{
+  "case": "strong",
+  "parameters": {
+    "m1": 1.0,
+    "m2": 2.0,
+    "L1": 2.0,
+    "L2": 1.0,
+    "g": 9.81,
+    "c": 0.0
+  },
+  "initial_state": [
+    3.141592653589793,
+    0.0,
+    1.5707963267948966,
+    0.0
+  ],
+  "coordinate_order": [
+    "theta1",
+    "omega1",
+    "theta2",
+    "omega2"
+  ],
+  "state_norm": "Euclidean norm of [theta1, omega1 * 1 s, theta2, omega2 * 1 s]",
+  "settings": {
+    "duration": 1000.0,
+    "tag": "tighter",
+    "rtol": 1e-11,
+    "atol": 1e-13,
+    "qr_interval": 0.5,
+    "max_step": 0.1,
+    "orientation_seed": null
+  },
+  "checks": {
+    "max_jacobian_absolute_difference_vs_central_difference": 1.3371811213858109e-08,
+    "max_abs_dE_dt_random_states": 2.842170943040401e-14,
+    "stored_initial_state_exact_match": true
+  },
+  "qr_spectrum_s_inv": [
+    1.04818061114251,
+    -0.0006403666234486936,
+    -0.000878887286995307,
+    -1.046487566468553
+  ],
+  "lambda1_estimate_s_inv": 1.04818061114251,
+  "second_half_spectrum_s_inv": [
+    1.0679057670760919,
+    0.0006943914907570845,
+    -0.000244424771160046,
+    -1.0692136394285492
+  ],
+  "ftle_20_s_s_inv": 1.2000201902180354,
+  "max_tangent_amplification_20_s": 26499820712.79266,
+  "max_energy_drift_over_gravitational_energy_scale": 1.1534024386846247e-10,
+  "gravitational_energy_scale_J": 78.48,
+  "initial_energy_J": 58.86,
+  "initial_energy_above_bottom_J": 137.34,
+  "nfev": 1539316,
+  "elapsed_wall_seconds": 56.55746924999403,
+  "original_ode_source_sha256": "a7f90c873e09dc267a8e4e850bf6939791b54dca6ce7903e2fee77ec125e1f4a",
+  "meaning": "Finite-duration numerical Lyapunov estimates of the reference ODE. Positive short-time FTLE alone does not establish chaos; no universal weak/moderate/strong thresholds applied."
+}

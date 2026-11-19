@@ -1,0 +1,241 @@
+{
+  "parameters": {
+    "window": "periodic Hann",
+    "nperseg": 1024,
+    "noverlap": 512,
+    "detrend": "constant",
+    "scaling": "density",
+    "sample_rate_hz": 50000.00000000001,
+    "frequency_support_hz": [
+      0.0,
+      25000.000000000004
+    ],
+    "scored_time": [
+      0.05,
+      0.5
+    ],
+    "samples": 22501,
+    "response_units": "m/s\u00b2",
+    "psd_units": "(m/s\u00b2)^2/Hz",
+    "psd_discrepancy": "sqrt(trapz((Ppred-Pref)^2,f)/trapz(Pref^2,f))",
+    "no_resampling": "canonical time grid shared by all methods; no interpolation or shift optimization"
+  },
+  "rows": [
+    {
+      "method": "MLP",
+      "component": "x",
+      "nrmse": 1.285914808925068,
+      "spectral_centroid_relative_error": 0.28548985047797154,
+      "normalized_psd_discrepancy": 0.9999273582278413,
+      "reference_centroid_hz": 72.09720141200388,
+      "predicted_centroid_hz": 51.514182161010694,
+      "reference_dominant_frequency_hz": 48.82812500000001,
+      "predicted_dominant_frequency_hz": 48.82812500000001,
+      "hf_energy_ratio_above_10khz": 8.220130715065295e-06
+    },
+    {
+      "method": "LSTM",
+      "component": "x",
+      "nrmse": 0.6342700727917574,
+      "spectral_centroid_relative_error": 0.08330302185103931,
+      "normalized_psd_discrepancy": 0.7729735325403443,
+      "reference_centroid_hz": 72.09720141200388,
+      "predicted_centroid_hz": 78.10311615662683,
+      "reference_dominant_frequency_hz": 48.82812500000001,
+      "predicted_dominant_frequency_hz": 48.82812500000001,
+      "hf_energy_ratio_above_10khz": 13383.752754230669
+    },
+    {
+      "method": "NeuralODE",
+      "component": "x",
+      "nrmse": 2.095493565159577,
+      "spectral_centroid_relative_error": 0.2871710397177993,
+      "normalized_psd_discrepancy": 0.9255584624647406,
+      "reference_centroid_hz": 72.09720141200388,
+      "predicted_centroid_hz": 51.39297312177514,
+      "reference_dominant_frequency_hz": 48.82812500000001,
+      "predicted_dominant_frequency_hz": 48.82812500000001,
+      "hf_energy_ratio_above_10khz": 0.00019086314819538274
+    },
+    {
+      "method": "SINDy_PI",
+      "component": "x",
+      "nrmse": 0.290539376349202,
+      "spectral_centroid_relative_error": 0.07532062263429373,
+      "normalized_psd_discrepancy": 0.30378081886921365,
+      "reference_centroid_hz": 72.09720141200388,
+      "predicted_centroid_hz": 66.66679531146167,
+      "reference_dominant_frequency_hz": 48.82812500000001,
+      "predicted_dominant_frequency_hz": 48.82812500000001,
+      "hf_energy_ratio_above_10khz": 58.74960388105865
+    },
+    {
+      "method": "baseline_previous_observation",
+      "component": "x",
+      "nrmse": 0.010958406653706875,
+      "spectral_centroid_relative_error": 2.1354873222002535e-06,
+      "normalized_psd_discrepancy": 9.008385280723563e-05,
+      "reference_centroid_hz": 72.09720141200388,
+      "predicted_centroid_hz": 72.0970474493443,
+      "reference_dominant_frequency_hz": 48.82812500000001,
+      "predicted_dominant_frequency_hz": 48.82812500000001,
+      "hf_energy_ratio_above_10khz": 0.9999284028466047
+    },
+    {
+      "method": "baseline_backward_difference_hold",
+      "component": "x",
+      "nrmse": 0.00043123998879291694,
+      "spectral_centroid_relative_error": 0.0001376312660940311,
+      "normalized_psd_discrepancy": 8.277879241662544e-05,
+      "reference_centroid_hz": 72.09720141200388,
+      "predicted_centroid_hz": 72.10712424111605,
+      "reference_dominant_frequency_hz": 48.82812500000001,
+      "predicted_dominant_frequency_hz": 48.82812500000001,
+      "hf_energy_ratio_above_10khz": 7.09107086696709
+    },
+    {
+      "method": "MLP",
+      "component": "y",
+      "nrmse": 1.067178219493328,
+      "spectral_centroid_relative_error": 0.623964264624528,
+      "normalized_psd_discrepancy": 0.9999946984393393,
+      "reference_centroid_hz": 136.992760510443,
+      "predicted_centroid_hz": 51.514173439660354,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 48.82812500000001,
+      "hf_energy_ratio_above_10khz": 5.648637390522779e-11
+    },
+    {
+      "method": "LSTM",
+      "component": "y",
+      "nrmse": 0.6197681194368572,
+      "spectral_centroid_relative_error": 0.16125764703570813,
+      "normalized_psd_discrepancy": 0.7581116790564473,
+      "reference_centroid_hz": 136.992760510443,
+      "predicted_centroid_hz": 159.0838907312833,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 97.65625000000001,
+      "hf_energy_ratio_above_10khz": 1.2129426358334394
+    },
+    {
+      "method": "NeuralODE",
+      "component": "y",
+      "nrmse": 3.5523198887098113,
+      "spectral_centroid_relative_error": 0.6231085594859127,
+      "normalized_psd_discrepancy": 1.0125169932314981,
+      "reference_centroid_hz": 136.992760510443,
+      "predicted_centroid_hz": 51.63139884878222,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 48.82812500000001,
+      "hf_energy_ratio_above_10khz": 4.734134618605712e-08
+    },
+    {
+      "method": "SINDy_PI",
+      "component": "y",
+      "nrmse": 0.1401944311616198,
+      "spectral_centroid_relative_error": 0.09927742697446515,
+      "normalized_psd_discrepancy": 0.20058130646773398,
+      "reference_centroid_hz": 136.992760510443,
+      "predicted_centroid_hz": 150.5930492880489,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 97.65625000000001,
+      "hf_energy_ratio_above_10khz": 6.722326835532295
+    },
+    {
+      "method": "baseline_previous_observation",
+      "component": "y",
+      "nrmse": 0.033379542512025635,
+      "spectral_centroid_relative_error": 1.0717994527615478e-05,
+      "normalized_psd_discrepancy": 6.268848335351056e-05,
+      "reference_centroid_hz": 136.992760510443,
+      "predicted_centroid_hz": 136.99422879810047,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 97.65625000000001,
+      "hf_energy_ratio_above_10khz": 0.9999740726151012
+    },
+    {
+      "method": "baseline_backward_difference_hold",
+      "component": "y",
+      "nrmse": 0.02148824449609206,
+      "spectral_centroid_relative_error": 0.06712779093185951,
+      "normalized_psd_discrepancy": 0.0027959516590991907,
+      "reference_centroid_hz": 136.992760510443,
+      "predicted_centroid_hz": 146.1887818971663,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 97.65625000000001,
+      "hf_energy_ratio_above_10khz": 7.167683903964382
+    },
+    {
+      "method": "MLP",
+      "component": "z",
+      "nrmse": 1.0001572151709364,
+      "spectral_centroid_relative_error": 0.5385608333185122,
+      "normalized_psd_discrepancy": 0.9999999793132899,
+      "reference_centroid_hz": 111.62177974374885,
+      "predicted_centroid_hz": 51.506661028460044,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 48.82812500000001,
+      "hf_energy_ratio_above_10khz": 6.580948041866505e-10
+    },
+    {
+      "method": "LSTM",
+      "component": "z",
+      "nrmse": 0.6442975521876247,
+      "spectral_centroid_relative_error": 0.260786752242234,
+      "normalized_psd_discrepancy": 0.7728407496716657,
+      "reference_centroid_hz": 111.62177974374885,
+      "predicted_centroid_hz": 140.7312611626191,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 97.65625000000001,
+      "hf_energy_ratio_above_10khz": 83.20012755398109
+    },
+    {
+      "method": "NeuralODE",
+      "component": "z",
+      "nrmse": 2.785054743171538,
+      "spectral_centroid_relative_error": 0.5406415064210712,
+      "normalized_psd_discrepancy": 0.886527216071131,
+      "reference_centroid_hz": 111.62177974374885,
+      "predicted_centroid_hz": 51.27441259368746,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 48.82812500000001,
+      "hf_energy_ratio_above_10khz": 1.224973232222303e-06
+    },
+    {
+      "method": "SINDy_PI",
+      "component": "z",
+      "nrmse": 0.05749169627758527,
+      "spectral_centroid_relative_error": 0.012970294734958561,
+      "normalized_psd_discrepancy": 0.08009501176049644,
+      "reference_centroid_hz": 111.62177974374885,
+      "predicted_centroid_hz": 110.1740123616318,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 97.65625000000001,
+      "hf_energy_ratio_above_10khz": 7.792882058832537
+    },
+    {
+      "method": "baseline_previous_observation",
+      "component": "z",
+      "nrmse": 0.01614756802648038,
+      "spectral_centroid_relative_error": 1.1519879640630683e-05,
+      "normalized_psd_discrepancy": 5.80693312902974e-05,
+      "reference_centroid_hz": 111.62177974374885,
+      "predicted_centroid_hz": 111.62049387428092,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 97.65625000000001,
+      "hf_energy_ratio_above_10khz": 0.9998396299976409
+    },
+    {
+      "method": "baseline_backward_difference_hold",
+      "component": "z",
+      "nrmse": 0.00698686738987905,
+      "spectral_centroid_relative_error": 0.0021362782262926063,
+      "normalized_psd_discrepancy": 0.0013477860722203364,
+      "reference_centroid_hz": 111.62177974374885,
+      "predicted_centroid_hz": 111.86023492139545,
+      "reference_dominant_frequency_hz": 97.65625000000001,
+      "predicted_dominant_frequency_hz": 97.65625000000001,
+      "hf_energy_ratio_above_10khz": 7.804824439099549
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "dof": 2,
+  "reference_check": {
+    "method": "RK45",
+    "rtol": 2e-12,
+    "atol": 2e-14,
+    "max_step": 0.01,
+    "nfev": 19346,
+    "max_abs_difference": {
+      "q": 8.134770634882216e-12,
+      "v": 1.9011348051378718e-11,
+      "a": 4.389466567999989e-11
+    },
+    "relative_l2_difference": {
+      "q": 6.841453594831743e-12,
+      "v": 7.503330437843933e-12,
+      "a": 7.798712280121268e-12
+    },
+    "maximum_relative_energy_balance_error": 1.3199885628978338e-11
+  },
+  "complex_step_jacobian_max_abs_difference": 8.881784197001252e-16,
+  "finite_time_sensitivity": {
+    "duration": 20.0,
+    "state_scaling": [
+      1.0,
+      1.0,
+      2.0,
+      2.0
+    ],
+    "scaled_coordinates": "q and v/omega0; omega0=sqrt(k0/m)",
+    "omega0": 2.0,
+    "maximum_singular_value": 1.6364471194469241,
+    "maximum_finite_time_exponent": 0.02462637506181179,
+    "singular_values": [
+      1.6364471194469241,
+      0.8280700473876159,
+      0.44426125824985824,
+      0.22480374513768256
+    ],
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "max_step": 0.02,
+    "interpretation": "Finite-time sensitivity over the 20-second comparison interval; not an asymptotic chaos classification"
+  },
+  "tighter_finite_time_sensitivity": {
+    "duration": 20.0,
+    "state_scaling": [
+      1.0,
+      1.0,
+      2.0,
+      2.0
+    ],
+    "scaled_coordinates": "q and v/omega0; omega0=sqrt(k0/m)",
+    "omega0": 2.0,
+    "maximum_singular_value": 1.636447119446931,
+    "maximum_finite_time_exponent": 0.024626375061812,
+    "singular_values": [
+      1.636447119446931,
+      0.8280700473876161,
+      0.44426125824985824,
+      0.22480374513768248
+    ],
+    "rtol": 2e-12,
+    "atol": 2e-14,
+    "max_step": 0.01,
+    "interpretation": "Finite-time sensitivity over the 20-second comparison interval; not an asymptotic chaos classification"
+  },
+  "finite_time_exponent_absolute_difference": 2.0816681711721685e-16,
+  "status": "passed"
+}

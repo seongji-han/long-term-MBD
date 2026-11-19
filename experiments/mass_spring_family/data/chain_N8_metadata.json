@@ -1,0 +1,70 @@
+{
+  "dof": 8,
+  "parameters": {
+    "mass": 1.0,
+    "damping": 0.05,
+    "linear_stiffness": 4.0,
+    "cubic_stiffness": 1.0,
+    "coupling_stiffness": 1.0,
+    "energy_per_dof": 1.0,
+    "initial_seed": 20261119,
+    "dt": 0.005,
+    "training_end": 5.0,
+    "evaluation_end": 20.0
+  },
+  "boundary_condition": "Path-graph nearest-neighbor coupling with free ends and on-site restoring springs",
+  "initial_condition_rule": "Prefixes of fixed length-8 random vectors, rescaled jointly to fixed energy per degree of freedom",
+  "q0": [
+    -0.6202705056451435,
+    -0.3176455989149871,
+    0.1067864435548655,
+    -0.39374875821689925,
+    -0.2988844480619123,
+    0.016281433520844196,
+    0.7429417522453831,
+    0.2789202409749611
+  ],
+  "v0": [
+    -0.3743278476682746,
+    1.3177242838791658,
+    -1.417151809779713,
+    -0.4219205987259137,
+    1.4929786882634624,
+    -1.1480102647158796,
+    0.6614736224321394,
+    0.9178707169404291
+  ],
+  "initial_energy": 8.0,
+  "energy_per_dof": 1.0,
+  "solver": {
+    "method": "DOP853",
+    "rtol": 1e-11,
+    "atol": 1e-13,
+    "max_step": 0.02,
+    "nfev": 15017
+  },
+  "train_samples": 1001,
+  "valid_samples": 1000,
+  "test_samples": 4001,
+  "train_time_range": [
+    0.0,
+    5.0
+  ],
+  "valid_time_range": [
+    0.0025,
+    4.9975000000000005
+  ],
+  "test_time_range": [
+    0.0,
+    20.0
+  ],
+  "maximum_relative_energy_balance_error": 1.5543122344752192e-15,
+  "file_sha256": "70295a0e06b9a7856a0ebb2d947a54d8a822ecc8e53b7ee01e828cd7fad94514",
+  "units": {
+    "time": "s",
+    "position": "m",
+    "velocity": "m/s",
+    "acceleration": "m/s^2",
+    "energy": "J"
+  }
+}

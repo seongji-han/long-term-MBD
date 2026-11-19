@@ -21,7 +21,6 @@ from tqdm import tqdm
 from typing import Tuple, List, Optional
 
 
-
 class RK4Solver:
     @staticmethod
     def solve(func: nn.Module, t: float, dt: float, y: torch.Tensor) -> torch.Tensor:
@@ -59,7 +58,7 @@ class NeuralODE(nn.Module):
         return solution
 
 class ODEFunc(nn.Module):
-    def __init__(self, hidden_dim: int = 128): 
+    def __init__(self, hidden_dim: int = 128):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(3, hidden_dim),
@@ -84,9 +83,6 @@ class ODEFunc(nn.Module):
         return self.net(y)
 
 
-
-
-
 class DataLoader:
     @staticmethod
     def load_data(data_path, uniform: bool = True) -> Tuple[torch.Tensor, ...]:
@@ -98,9 +94,9 @@ class DataLoader:
 
             time = torch.tensor(time.reshape(-1, 1), dtype=torch.float32)
             data = torch.tensor(data, dtype=torch.float32)
-            
+
             combined = torch.cat((time, data), dim=1)
-            sorted_data = combined[combined[:, 0].argsort()] ## to make the time data in the increasing order
+            sorted_data = combined[combined[:, 0].argsort()]
             return sorted_data[:, 0], sorted_data[:, 1:]
 
         time_train, data_train = load_and_process("train")
@@ -113,40 +109,37 @@ class DataLoader:
     def get_batch(data: torch.Tensor, time: torch.Tensor, batch_size: int = 32, batch_time: int = 20) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         data_length = len(data) - batch_time
         start_indices = np.random.choice(data_length, batch_size, replace=False)
-        
+
         batch_y0 = data[start_indices]
         batch_t = time[:batch_time]
         batch_y = torch.stack([data[idx:idx+batch_time] for idx in start_indices], dim=1)
-        
+
         return batch_y0, batch_t, batch_y
-
-
-
 
 
 class Trainer:
     def __init__(self, model: NeuralODE, optimizer: torch.optim.Optimizer, save_path: str):
         self.model = model
         self.optimizer = optimizer
-        self.save_path = save_path 
-        # self.save_path.parent.mkdir(parents=True, exist_ok=True)
-        
-    def train(self, data_train: torch.Tensor, time_train: torch.Tensor, 
-              data_valid: torch.Tensor, time_valid: torch.Tensor, 
+        self.save_path = save_path
+
+
+    def train(self, data_train: torch.Tensor, time_train: torch.Tensor,
+              data_valid: torch.Tensor, time_valid: torch.Tensor,
               n_iterations: int = 2000, batch_size: int=32, batch_time: int=20) -> List[float]:
         best_valid_loss = float('inf')
         loss_history = []
 
         for iter in tqdm(range(n_iterations + 1)):
             self.optimizer.zero_grad()
-            # batch_y0, batch_t, batch_y = DataLoader.get_batch(data_train, time_train)
+
             batch_y0, batch_t, batch_y = DataLoader.get_batch(data_train,time_train,batch_size=batch_size,batch_time=batch_time,)
-            # print(batch_y0.shape, batch_t.shape, batch_y.shape)
+
 
             pred_y = self.model(batch_y0, batch_t, RK4Solver, training=False)
             loss = torch.mean(torch.square(pred_y - batch_y))
             loss.backward()
-            # Gradient clipping 추가
+
             torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
             self.optimizer.step()
             loss_history.append(loss.item())
@@ -157,15 +150,13 @@ class Trainer:
                     pred_y_valid = self.model(data_valid[0], time_valid, RK4Solver, training=False)
                     train_loss = torch.mean(torch.abs(pred_y_train - data_train))
                     valid_loss = torch.mean(torch.abs(pred_y_valid - data_valid))
-                    
+
                     print(f'Iter {iter:04d} | Train Loss {train_loss:.4E}, Valid Loss {valid_loss:.4E}')
-                    
+
                     if valid_loss < best_valid_loss:
                         best_valid_loss = valid_loss
                         torch.save(self.model.state_dict(), self.save_path)
         return loss_history
-
-
 
 
 def Train_NeuralODE(_Input, _Output, _Time, config, paths):
@@ -219,7 +210,7 @@ def Train_NeuralODE(_Input, _Output, _Time, config, paths):
     train_time = time.time() - start_time
 
     node.load_state_dict(
-        torch.load(best_model_path)
+        torch.load(best_model_path, map_location='cpu')
     )
 
     infer_start = time.time()

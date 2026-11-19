@@ -1,0 +1,3250 @@
+{
+  "format_version": 1,
+  "common_start": "original test index20; no reference samples inserted as predictions",
+  "metric": "Frobenius norm error / reference; component denominators separate",
+  "method_protocols": {
+    "MLP": {
+      "test_observations": "none",
+      "mechanism": "direct time-to-acceleration",
+      "origin": "unchanged historical prediction"
+    },
+    "LSTM": {
+      "test_observations": "previous 20 acceleration samples",
+      "mechanism": "one-step observed-history prediction",
+      "origin": "unchanged historical prediction"
+    },
+    "PINN": {
+      "test_observations": "none",
+      "mechanism": "known-equation solution approximation at requested time",
+      "origin": "unchanged historical prediction"
+    },
+    "NeuralODE": {
+      "test_observations": "initial state only",
+      "mechanism": "autonomous integration from initial state",
+      "origin": "unchanged historical prediction"
+    },
+    "SINDy_PI": {
+      "test_observations": "current and two preceding position/velocity observations; target acceleration not supplied",
+      "mechanism": "backward-difference derivative-assisted current reconstruction carried one step",
+      "origin": "same-library PI refit; causal evaluation replaces historical reference/central-difference outputs",
+      "limitation": "derivative features include an approximation to target acceleration; not state-only dynamics or autonomous forecast"
+    }
+  },
+  "cases": {
+    "sp_clean": {
+      "case": "sp_clean",
+      "raw_case": "single_pendulum/damped0.3_clean",
+      "units": "rad/s\u00b2",
+      "common_start_raw_index": 20,
+      "common_start_time": 0.10195412064570943,
+      "last_time": 19.98800539757109,
+      "time_step": 0.004997751012044915,
+      "boundary": 5.0,
+      "methods": [
+        "MLP",
+        "LSTM",
+        "PINN",
+        "NeuralODE",
+        "SINDy_PI"
+      ],
+      "samples": 3980,
+      "interpolation_samples": 981,
+      "extrapolation_samples": 2999,
+      "raw_time_sha256": "3bef3d7bfa355f1f8299bfcf062d3bd1a42f1a1c09b23e264f7d2b4313ab8646",
+      "raw_reference_sha256": "c68cb05ec382a651c92bd885b97000db57f3dd34c6144dd6cce13e7e0c863e00",
+      "sources": {
+        "MLP": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_clean/MLP.joblib",
+          "sha256": "41eb8363f8f87e26b05b9a68e3fd0d7ce390e37b2f7b3fb8deac02ae75502c1c",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "LSTM": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_clean/LSTM.joblib",
+          "sha256": "e7fa8cb5aada4106e421c97d2f51953af8a8243d0d21b3ba957452deb7abdf4a",
+          "source_offset_in_raw_test": 20,
+          "canonical_slice_start": 0,
+          "unit_factor": 1.0
+        },
+        "PINN": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_clean/PINN.joblib",
+          "sha256": "dd0f8e523cf5b6b2a9bc495b39a5ec735686cac8c9e9d270feebb014e7a61708",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "NeuralODE": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_clean/NeuralODE.joblib",
+          "sha256": "dfaa0044086907d4e8a3dfa28707342032805f8bf98cd2af4931fb7c3660d627",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "SINDy_PI": {
+          "path": "msd_revision_20261117/diagnostics/sindy_pendulum_causal_difference/sp_clean.npz",
+          "sha256": "c6a6e40b36b66d0e7bf9d267837d94707536cbe317e382047bd49ef1391a4ac2",
+          "diagnostic_metadata": {
+            "case": "sp_clean",
+            "coefficient_source": "existing same-configuration refit, not recovered historical fitted model",
+            "coefficient_file": "msd_revision_20261117/diagnostics/sindy_single/input/original_single_coefficients.npz",
+            "coefficient_sha256": "c0d1cbd70d97eb1f71d539360751c91a9df84ee6151562ce9a789b7b873fcd0e",
+            "rows": [
+              1
+            ],
+            "candidate_count": 34,
+            "candidate_order": "D + F*D",
+            "training_transform_max_abs_difference": 0.0,
+            "test_derivative": "(3*x[i]-4*x[i-1]+x[i-2])/(2*dt)",
+            "observed_state_columns_zero_based": [
+              0,
+              1
+            ],
+            "reference_acceleration_columns_score_only": [
+              2
+            ],
+            "test_time_step": 0.004997751012044915,
+            "training_time_step": 0.00499775101204458,
+            "first_current_scored_time": 5.004747863461442,
+            "first_next_step_scored_time": 5.004747863461442,
+            "last_scored_time": 19.98800539757109,
+            "source_observation_time_for_first_scored_forecast": 4.999750112449397,
+            "forecast_horizon": 0.004997751012044915,
+            "fitting_performed": false,
+            "coefficients_changed": false,
+            "candidate_terms_changed": false,
+            "threshold_tuning_performed": false,
+            "future_suffix_perturbation_leaves_past_predictions_exact": true,
+            "test_acceleration_used_as_input": false,
+            "classification": "causal observed-trajectory derivative-assisted reconstruction; next-step version is its one-step hold, not state-only dynamics or autonomous forecasting",
+            "metrics": {
+              "current_reconstruction": {
+                "all_finite": true,
+                "vector_nrmse": 0.0002112499793733506,
+                "component_nrmse": [
+                  0.00021124997937335062
+                ],
+                "samples": 2999
+              },
+              "current_backward_fd_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 8.268951677307154e-05,
+                "component_nrmse": [
+                  8.268951677307155e-05
+                ],
+                "samples": 2999
+              },
+              "next_step_forecast": {
+                "all_finite": true,
+                "vector_nrmse": 0.015067679558225062,
+                "component_nrmse": [
+                  0.015067679558225067
+                ],
+                "samples": 2999
+              },
+              "next_step_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.01503745983992334,
+                "component_nrmse": [
+                  0.015037459839923344
+                ],
+                "samples": 2999
+              }
+            }
+          },
+          "historical_model_recovered": false
+        }
+      },
+      "alignment_checks": {
+        "MLP": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "LSTM": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "PINN": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "NeuralODE": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "SINDy_PI": {
+          "target_time_matches_common_grid_exact": true,
+          "forecast_horizon_seconds": 0.004997751012044915,
+          "latest_observation_time_is_target_minus_dt": true,
+          "reference_acceleration_used_only_for_scoring": true
+        }
+      },
+      "metrics": {
+        "interpolation": {
+          "MLP": {
+            "n": 981,
+            "vector_nrmse": 0.033743506845929444,
+            "component_nrmse": [
+              0.033743506845929444
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 981,
+            "vector_nrmse": 0.021629417265991515,
+            "component_nrmse": [
+              0.02162941726599152
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 981,
+            "vector_nrmse": 0.002444434077897321,
+            "component_nrmse": [
+              0.002444434077897322
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 981,
+            "vector_nrmse": 0.033172369437076174,
+            "component_nrmse": [
+              0.033172369437076174
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 981,
+            "vector_nrmse": 0.015750228923223964,
+            "component_nrmse": [
+              0.015750228923223964
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 981,
+            "vector_nrmse": 0.01574780497519467,
+            "component_nrmse": [
+              0.015747804975194665
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 981,
+            "vector_nrmse": 0.01574993976584695,
+            "component_nrmse": [
+              0.015749939765846953
+            ],
+            "all_finite": true
+          }
+        },
+        "extrapolation": {
+          "MLP": {
+            "n": 2999,
+            "vector_nrmse": 158.50857090922517,
+            "component_nrmse": [
+              158.50857090922517
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 2999,
+            "vector_nrmse": 0.030142702522452592,
+            "component_nrmse": [
+              0.03014270252245257
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 2999,
+            "vector_nrmse": 0.8690077062784352,
+            "component_nrmse": [
+              0.8690077062784356
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 2999,
+            "vector_nrmse": 0.1940890746895309,
+            "component_nrmse": [
+              0.19408907468953085
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 2999,
+            "vector_nrmse": 0.015067679558225062,
+            "component_nrmse": [
+              0.015067679558225067
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 2999,
+            "vector_nrmse": 0.015036975137130539,
+            "component_nrmse": [
+              0.015036975137130546
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 2999,
+            "vector_nrmse": 0.01503745983992334,
+            "component_nrmse": [
+              0.015037459839923344
+            ],
+            "all_finite": true
+          }
+        },
+        "full_matched": {
+          "MLP": {
+            "n": 3980,
+            "vector_nrmse": 77.97948488526578,
+            "component_nrmse": [
+              77.97948488526578
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 3980,
+            "vector_nrmse": 0.02396879564817929,
+            "component_nrmse": [
+              0.023968795648179282
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 3980,
+            "vector_nrmse": 0.427520150599978,
+            "component_nrmse": [
+              0.42752015059997833
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 3980,
+            "vector_nrmse": 0.09975568394584253,
+            "component_nrmse": [
+              0.09975568394584251
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 3980,
+            "vector_nrmse": 0.01558777843858618,
+            "component_nrmse": [
+              0.015587778438586181
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 3980,
+            "vector_nrmse": 0.01557874363098091,
+            "component_nrmse": [
+              0.015578743630980892
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 3980,
+            "vector_nrmse": 0.015580492558719463,
+            "component_nrmse": [
+              0.015580492558719463
+            ],
+            "all_finite": true
+          }
+        }
+      }
+    },
+    "dp_weak": {
+      "case": "dp_weak",
+      "raw_case": "double_pendulum/moremoderate/clean",
+      "units": "rad/s\u00b2",
+      "common_start_raw_index": 20,
+      "common_start_time": 0.10195412064570943,
+      "last_time": 19.98800539757109,
+      "time_step": 0.004997751012044915,
+      "boundary": 5.0,
+      "methods": [
+        "MLP",
+        "LSTM",
+        "PINN",
+        "NeuralODE",
+        "SINDy_PI"
+      ],
+      "samples": 3980,
+      "interpolation_samples": 981,
+      "extrapolation_samples": 2999,
+      "raw_time_sha256": "3bef3d7bfa355f1f8299bfcf062d3bd1a42f1a1c09b23e264f7d2b4313ab8646",
+      "raw_reference_sha256": "74975058e26faa26539bfa8783b6fdc19fd10b0d1ae61f51f5ff66c1e02f7866",
+      "sources": {
+        "MLP": {
+          "path": "msd_historical/pred/double_pendulum/moremoderate/clean/MLP.joblib",
+          "sha256": "7ebf674efde5a2c2de7b28e0fdc10241606738fa2ab15cab563c0a605c8020a0",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "LSTM": {
+          "path": "msd_historical/pred/double_pendulum/moremoderate/clean/LSTM.joblib",
+          "sha256": "4e80976bc1ac1e3f4f351712c41e8af6d7c2e3173e62dfa2ac58c1d4baab005a",
+          "source_offset_in_raw_test": 20,
+          "canonical_slice_start": 0,
+          "unit_factor": 1.0
+        },
+        "PINN": {
+          "path": "msd_historical/pred/double_pendulum/moremoderate/clean/PINN.joblib",
+          "sha256": "2b7076dbfb417d6a74807984f1e6c7018762360f8471894a58bd31daadabae41",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "NeuralODE": {
+          "path": "msd_historical/pred/double_pendulum/moremoderate/clean/NeuralODE.joblib",
+          "sha256": "fc913e494bb87e841469a7f0d250739cfd151f1cc4906c3c3db8741e39d4ff4c",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "SINDy_PI": {
+          "path": "msd_revision_20261117/diagnostics/sindy_pendulum_causal_difference/dp_weak.npz",
+          "sha256": "8ce150863fe2cc07e7b67aa60693749454e14e13d6d2908df57e69825772c0e0",
+          "diagnostic_metadata": {
+            "case": "dp_weak",
+            "coefficient_source": "existing same-configuration refit, not recovered historical fitted model",
+            "coefficient_file": "msd_revision_20261117/diagnostics/sindy_double/moremoderate/coefficients.npz",
+            "coefficient_sha256": "aed296c4796e55a7ad755ad1991fb9f468631c18f6ffa4f02c2690b4c858b425",
+            "rows": [
+              2,
+              3
+            ],
+            "candidate_count": 154,
+            "candidate_order": "D + A*V + A*D",
+            "training_transform_max_abs_difference": 6.938893903907228e-18,
+            "test_derivative": "(3*x[i]-4*x[i-1]+x[i-2])/(2*dt)",
+            "observed_state_columns_zero_based": [
+              0,
+              3,
+              1,
+              4
+            ],
+            "reference_acceleration_columns_score_only": [
+              2,
+              5
+            ],
+            "test_time_step": 0.004997751012044915,
+            "training_time_step": 0.00499775101204458,
+            "first_current_scored_time": 5.004747863461442,
+            "first_next_step_scored_time": 5.004747863461442,
+            "last_scored_time": 19.98800539757109,
+            "source_observation_time_for_first_scored_forecast": 4.999750112449397,
+            "forecast_horizon": 0.004997751012044915,
+            "fitting_performed": false,
+            "coefficients_changed": false,
+            "candidate_terms_changed": false,
+            "threshold_tuning_performed": false,
+            "future_suffix_perturbation_leaves_past_predictions_exact": true,
+            "test_acceleration_used_as_input": false,
+            "classification": "causal observed-trajectory derivative-assisted reconstruction; next-step version is its one-step hold, not state-only dynamics or autonomous forecasting",
+            "metrics": {
+              "current_reconstruction": {
+                "all_finite": true,
+                "vector_nrmse": 0.0010592064718977657,
+                "component_nrmse": [
+                  0.0013948378172462495,
+                  0.00022499804305710214
+                ],
+                "samples": 2999
+              },
+              "current_backward_fd_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.00011290969443160141,
+                "component_nrmse": [
+                  0.00011871703759777156,
+                  0.00010487628103194845
+                ],
+                "samples": 2999
+              },
+              "next_step_forecast": {
+                "all_finite": true,
+                "vector_nrmse": 0.01818978246814078,
+                "component_nrmse": [
+                  0.01893723816407582,
+                  0.017168978443536785
+                ],
+                "samples": 2999
+              },
+              "next_step_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.018043022191666102,
+                "component_nrmse": [
+                  0.018698928191420223,
+                  0.0171524253011939
+                ],
+                "samples": 2999
+              }
+            }
+          },
+          "historical_model_recovered": false
+        }
+      },
+      "alignment_checks": {
+        "MLP": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "LSTM": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "PINN": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "NeuralODE": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "SINDy_PI": {
+          "target_time_matches_common_grid_exact": true,
+          "forecast_horizon_seconds": 0.004997751012044915,
+          "latest_observation_time_is_target_minus_dt": true,
+          "reference_acceleration_used_only_for_scoring": true
+        }
+      },
+      "metrics": {
+        "interpolation": {
+          "MLP": {
+            "n": 981,
+            "vector_nrmse": 0.06569476186348512,
+            "component_nrmse": [
+              0.058305704184391835,
+              0.07440304676715448
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 981,
+            "vector_nrmse": 0.01151244716224332,
+            "component_nrmse": [
+              0.013352293119056169,
+              0.008463005266178427
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 981,
+            "vector_nrmse": 0.8923166588448582,
+            "component_nrmse": [
+              0.9402625461934493,
+              0.8241568102595291
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 981,
+            "vector_nrmse": 0.03955295859587464,
+            "component_nrmse": [
+              0.027486495484067397,
+              0.05139602600265201
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 981,
+            "vector_nrmse": 0.018191362601122023,
+            "component_nrmse": [
+              0.019137382601001902,
+              0.016849459938795323
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 981,
+            "vector_nrmse": 0.018187315241635423,
+            "component_nrmse": [
+              0.01913289935626397,
+              0.016846052022337143
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 981,
+            "vector_nrmse": 0.018189734655209663,
+            "component_nrmse": [
+              0.01913534441642735,
+              0.016848444453552245
+            ],
+            "all_finite": true
+          }
+        },
+        "extrapolation": {
+          "MLP": {
+            "n": 2999,
+            "vector_nrmse": 29.29275830358499,
+            "component_nrmse": [
+              31.19905111053122,
+              26.609771227931073
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 2999,
+            "vector_nrmse": 0.013891721046021542,
+            "component_nrmse": [
+              0.015354953295993113,
+              0.01171830105933786
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 2999,
+            "vector_nrmse": 1.0039806675245009,
+            "component_nrmse": [
+              1.0009208402978704,
+              1.0079465654668494
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 2999,
+            "vector_nrmse": 0.46772964174915543,
+            "component_nrmse": [
+              0.4491739031497406,
+              0.4908158715801744
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 2999,
+            "vector_nrmse": 0.01818978246814078,
+            "component_nrmse": [
+              0.01893723816407582,
+              0.017168978443536785
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 2999,
+            "vector_nrmse": 0.018039889673733208,
+            "component_nrmse": [
+              0.01869551891818302,
+              0.01714967835455384
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 2999,
+            "vector_nrmse": 0.018043022191666102,
+            "component_nrmse": [
+              0.018698928191420223,
+              0.0171524253011939
+            ],
+            "all_finite": true
+          }
+        },
+        "full_matched": {
+          "MLP": {
+            "n": 3980,
+            "vector_nrmse": 25.48714920126836,
+            "component_nrmse": [
+              27.11226863521631,
+              23.190066990709084
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 3980,
+            "vector_nrmse": 0.013352708570760612,
+            "component_nrmse": [
+              0.014889576091150507,
+              0.011023513209290138
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 3980,
+            "vector_nrmse": 0.9780244142333688,
+            "component_nrmse": [
+              0.9864151433168301,
+              0.9669387161289269
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 3980,
+            "vector_nrmse": 0.4074302854215822,
+            "component_nrmse": [
+              0.39057298217881514,
+              0.42848108454519523
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 3980,
+            "vector_nrmse": 0.018190166383102547,
+            "component_nrmse": [
+              0.018986433266968156,
+              0.017092675787998005
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 3980,
+            "vector_nrmse": 0.018075818135682126,
+            "component_nrmse": [
+              0.018803540442812683,
+              0.017077145494601497
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 3980,
+            "vector_nrmse": 0.018078776315761873,
+            "component_nrmse": [
+              0.01880670935396935,
+              0.017079808250894685
+            ],
+            "all_finite": true
+          }
+        }
+      }
+    },
+    "dp_moderate": {
+      "case": "dp_moderate",
+      "raw_case": "double_pendulum/moderate/clean",
+      "units": "rad/s\u00b2",
+      "common_start_raw_index": 20,
+      "common_start_time": 0.10195412064570943,
+      "last_time": 19.98800539757109,
+      "time_step": 0.004997751012044915,
+      "boundary": 5.0,
+      "methods": [
+        "MLP",
+        "LSTM",
+        "PINN",
+        "NeuralODE",
+        "SINDy_PI"
+      ],
+      "samples": 3980,
+      "interpolation_samples": 981,
+      "extrapolation_samples": 2999,
+      "raw_time_sha256": "3bef3d7bfa355f1f8299bfcf062d3bd1a42f1a1c09b23e264f7d2b4313ab8646",
+      "raw_reference_sha256": "0bc07a096db980fdacb7012bc7f1d79f46ed2e93462b610c0ea06f31ce88e9dd",
+      "sources": {
+        "MLP": {
+          "path": "msd_historical/pred/double_pendulum/moderate/clean/MLP.joblib",
+          "sha256": "269c47d32acd1e85770ab402f30e2340cc62ed425b579ae3e7fa30d9842d5835",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "LSTM": {
+          "path": "msd_historical/pred/double_pendulum/moderate/clean/LSTM.joblib",
+          "sha256": "ace69b342fce110441f5ee6be035281a429cab7c28e0d2696ed13fcbe4ad9a54",
+          "source_offset_in_raw_test": 20,
+          "canonical_slice_start": 0,
+          "unit_factor": 1.0
+        },
+        "PINN": {
+          "path": "msd_historical/pred/double_pendulum/moderate/clean/PINN.joblib",
+          "sha256": "4fc62c0db9afd09318be21dbc7ede5239d16d67ce1e65ae219a18d7272c96f3c",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "NeuralODE": {
+          "path": "msd_historical/pred/double_pendulum/moderate/clean/NeuralODE.joblib",
+          "sha256": "bf34bc2c4d073c57c0494a110354d397a3f2006010d33e81ff055cf988f0ff27",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "SINDy_PI": {
+          "path": "msd_revision_20261117/diagnostics/sindy_pendulum_causal_difference/dp_moderate.npz",
+          "sha256": "c345af3c4c6854cef91c0b5b0f02e51f4f165f08386ee363c361b1419db6a454",
+          "diagnostic_metadata": {
+            "case": "dp_moderate",
+            "coefficient_source": "existing same-configuration refit, not recovered historical fitted model",
+            "coefficient_file": "msd_revision_20261117/diagnostics/sindy_double/moderate/coefficients.npz",
+            "coefficient_sha256": "94a7d4177bdfc4dabce44a7e87a9f2f65986c40b6df78849c870328c7bb69c54",
+            "rows": [
+              2,
+              3
+            ],
+            "candidate_count": 154,
+            "candidate_order": "D + A*V + A*D",
+            "training_transform_max_abs_difference": 8.881784197001252e-16,
+            "test_derivative": "(3*x[i]-4*x[i-1]+x[i-2])/(2*dt)",
+            "observed_state_columns_zero_based": [
+              0,
+              3,
+              1,
+              4
+            ],
+            "reference_acceleration_columns_score_only": [
+              2,
+              5
+            ],
+            "test_time_step": 0.004997751012044915,
+            "training_time_step": 0.00499775101204458,
+            "first_current_scored_time": 5.004747863461442,
+            "first_next_step_scored_time": 5.004747863461442,
+            "last_scored_time": 19.98800539757109,
+            "source_observation_time_for_first_scored_forecast": 4.999750112449397,
+            "forecast_horizon": 0.004997751012044915,
+            "fitting_performed": false,
+            "coefficients_changed": false,
+            "candidate_terms_changed": false,
+            "threshold_tuning_performed": false,
+            "future_suffix_perturbation_leaves_past_predictions_exact": true,
+            "test_acceleration_used_as_input": false,
+            "classification": "causal observed-trajectory derivative-assisted reconstruction; next-step version is its one-step hold, not state-only dynamics or autonomous forecasting",
+            "metrics": {
+              "current_reconstruction": {
+                "all_finite": true,
+                "vector_nrmse": 0.06941741099454445,
+                "component_nrmse": [
+                  0.039965609765544335,
+                  0.09996482549326885
+                ],
+                "samples": 2999
+              },
+              "current_backward_fd_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.00031615506191250495,
+                "component_nrmse": [
+                  0.0002775660187576183,
+                  0.0003698002993370046
+                ],
+                "samples": 2999
+              },
+              "next_step_forecast": {
+                "all_finite": true,
+                "vector_nrmse": 0.07206311898206261,
+                "component_nrmse": [
+                  0.046073113136808376,
+                  0.10062052944543347
+                ],
+                "samples": 2999
+              },
+              "next_step_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.021266778185359922,
+                "component_nrmse": [
+                  0.02080236607778505,
+                  0.021992168607883694
+                ],
+                "samples": 2999
+              }
+            }
+          },
+          "historical_model_recovered": false
+        }
+      },
+      "alignment_checks": {
+        "MLP": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "LSTM": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "PINN": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "NeuralODE": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "SINDy_PI": {
+          "target_time_matches_common_grid_exact": true,
+          "forecast_horizon_seconds": 0.004997751012044915,
+          "latest_observation_time_is_target_minus_dt": true,
+          "reference_acceleration_used_only_for_scoring": true
+        }
+      },
+      "metrics": {
+        "interpolation": {
+          "MLP": {
+            "n": 981,
+            "vector_nrmse": 0.18769079178854123,
+            "component_nrmse": [
+              0.1727670203209845,
+              0.2125288450703856
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 981,
+            "vector_nrmse": 0.01737303689794986,
+            "component_nrmse": [
+              0.020040278907417334,
+              0.010835954093614018
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 981,
+            "vector_nrmse": 0.6614612175433274,
+            "component_nrmse": [
+              0.4568358037926945,
+              0.9275742078065824
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 981,
+            "vector_nrmse": 0.00828234285377495,
+            "component_nrmse": [
+              0.007591090954888326,
+              0.009427277969697737
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 981,
+            "vector_nrmse": 0.02058966157776309,
+            "component_nrmse": [
+              0.019786223285511533,
+              0.021997267769007626
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 981,
+            "vector_nrmse": 0.020568722355392536,
+            "component_nrmse": [
+              0.019767435449095472,
+              0.021972679002092037
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 981,
+            "vector_nrmse": 0.020589207650427183,
+            "component_nrmse": [
+              0.01978336268046459,
+              0.022000811957727472
+            ],
+            "all_finite": true
+          }
+        },
+        "extrapolation": {
+          "MLP": {
+            "n": 2999,
+            "vector_nrmse": 21.425376643202707,
+            "component_nrmse": [
+              25.83061052043222,
+              11.166597148420452
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 2999,
+            "vector_nrmse": 0.0729929527309639,
+            "component_nrmse": [
+              0.06320886409785842,
+              0.08641942122149059
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 2999,
+            "vector_nrmse": 0.9908896250993516,
+            "component_nrmse": [
+              0.9925132453229866,
+              0.9882762982403037
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 2999,
+            "vector_nrmse": 1.3693352227028674,
+            "component_nrmse": [
+              1.273129693593488,
+              1.5110886002108173
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 2999,
+            "vector_nrmse": 0.07206311898206261,
+            "component_nrmse": [
+              0.046073113136808376,
+              0.10062052944543347
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 2999,
+            "vector_nrmse": 0.02124820039312286,
+            "component_nrmse": [
+              0.02078790304249216,
+              0.021967320972949213
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 2999,
+            "vector_nrmse": 0.021266778185359922,
+            "component_nrmse": [
+              0.02080236607778505,
+              0.021992168607883694
+            ],
+            "all_finite": true
+          }
+        },
+        "full_matched": {
+          "MLP": {
+            "n": 3980,
+            "vector_nrmse": 18.610405475786685,
+            "component_nrmse": [
+              22.29255316707733,
+              9.802583849652065
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 3980,
+            "vector_nrmse": 0.06398372921861105,
+            "component_nrmse": [
+              0.05548207331671857,
+              0.0760364733849263
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 3980,
+            "vector_nrmse": 0.9209855579863888,
+            "component_nrmse": [
+              0.8871046817105669,
+              0.9746815864229148
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 3980,
+            "vector_nrmse": 1.189417466856152,
+            "component_nrmse": [
+              1.0987454868441189,
+              1.3264434517942167
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 3980,
+            "vector_nrmse": 0.06342032338800367,
+            "component_nrmse": [
+              0.04099916809023166,
+              0.08895117664619454
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 3980,
+            "vector_nrmse": 0.021083398769383747,
+            "component_nrmse": [
+              0.020532307160731306,
+              0.021968550566566967
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 3980,
+            "vector_nrmse": 0.021102431712094232,
+            "component_nrmse": [
+              0.020547126556387112,
+              0.02199415225110661
+            ],
+            "all_finite": true
+          }
+        }
+      }
+    },
+    "dp_strong": {
+      "case": "dp_strong",
+      "raw_case": "double_pendulum/chaotic/clean",
+      "units": "rad/s\u00b2",
+      "common_start_raw_index": 20,
+      "common_start_time": 0.10195412064570943,
+      "last_time": 19.98800539757109,
+      "time_step": 0.004997751012044915,
+      "boundary": 5.0,
+      "methods": [
+        "MLP",
+        "LSTM",
+        "PINN",
+        "NeuralODE",
+        "SINDy_PI"
+      ],
+      "samples": 3980,
+      "interpolation_samples": 981,
+      "extrapolation_samples": 2999,
+      "raw_time_sha256": "3bef3d7bfa355f1f8299bfcf062d3bd1a42f1a1c09b23e264f7d2b4313ab8646",
+      "raw_reference_sha256": "392fac48ddd9bb566926a6515c7049da156c95d2659a3044e25eedff6531819e",
+      "sources": {
+        "MLP": {
+          "path": "msd_historical/pred/double_pendulum/chaotic/clean/MLP.joblib",
+          "sha256": "20a2bf8d7c394800c60d246ddc8280e7c7723090affc1380d75b1fd91ebe5bd6",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "LSTM": {
+          "path": "msd_historical/pred/double_pendulum/chaotic/clean/LSTM.joblib",
+          "sha256": "8b6370e2de094388d3b3b8e1486c0bdae634636a73de37c058d96b7f2922c93b",
+          "source_offset_in_raw_test": 20,
+          "canonical_slice_start": 0,
+          "unit_factor": 1.0
+        },
+        "PINN": {
+          "path": "msd_historical/pred/double_pendulum/chaotic/clean/PINN.joblib",
+          "sha256": "2058f783a03a643ccb36127d9b154624c1fd1c6ee8b100d5b1b62ef53e8809ea",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "NeuralODE": {
+          "path": "msd_historical/pred/double_pendulum/chaotic/clean/NeuralODE.joblib",
+          "sha256": "5567cdc7a42a1fb7fa8b81e9f19e6fbafbfe26bbbd4b130640286060a68bf996",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "SINDy_PI": {
+          "path": "msd_revision_20261117/diagnostics/sindy_pendulum_causal_difference/dp_strong.npz",
+          "sha256": "fa1d282aacb4155afbd4074745945e9044dd9f8e0ed5b64eb8f3f3d5f66a9f63",
+          "diagnostic_metadata": {
+            "case": "dp_strong",
+            "coefficient_source": "existing same-configuration refit, not recovered historical fitted model",
+            "coefficient_file": "msd_revision_20261117/diagnostics/sindy_double/chaotic/coefficients.npz",
+            "coefficient_sha256": "784c49c519f45fad9f629c87e890d68159d9d368c8fb635cb93e136be44f05d4",
+            "rows": [
+              2,
+              3
+            ],
+            "candidate_count": 154,
+            "candidate_order": "D + A*V + A*D",
+            "training_transform_max_abs_difference": 1.7763568394002505e-15,
+            "test_derivative": "(3*x[i]-4*x[i-1]+x[i-2])/(2*dt)",
+            "observed_state_columns_zero_based": [
+              0,
+              3,
+              1,
+              4
+            ],
+            "reference_acceleration_columns_score_only": [
+              2,
+              5
+            ],
+            "test_time_step": 0.004997751012044915,
+            "training_time_step": 0.00499775101204458,
+            "first_current_scored_time": 5.004747863461442,
+            "first_next_step_scored_time": 5.004747863461442,
+            "last_scored_time": 19.98800539757109,
+            "source_observation_time_for_first_scored_forecast": 4.999750112449397,
+            "forecast_horizon": 0.004997751012044915,
+            "fitting_performed": false,
+            "coefficients_changed": false,
+            "candidate_terms_changed": false,
+            "threshold_tuning_performed": false,
+            "future_suffix_perturbation_leaves_past_predictions_exact": true,
+            "test_acceleration_used_as_input": false,
+            "classification": "causal observed-trajectory derivative-assisted reconstruction; next-step version is its one-step hold, not state-only dynamics or autonomous forecasting",
+            "metrics": {
+              "current_reconstruction": {
+                "all_finite": true,
+                "vector_nrmse": 0.3485790348729237,
+                "component_nrmse": [
+                  0.5222072536098779,
+                  0.2988795669659014
+                ],
+                "samples": 2999
+              },
+              "current_backward_fd_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.018849195721297,
+                "component_nrmse": [
+                  0.018137606440924714,
+                  0.018997203135692836
+                ],
+                "samples": 2999
+              },
+              "next_step_forecast": {
+                "all_finite": true,
+                "vector_nrmse": 0.385878345789754,
+                "component_nrmse": [
+                  0.5531659587887326,
+                  0.3398067204472221
+                ],
+                "samples": 2999
+              },
+              "next_step_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.1656149243509215,
+                "component_nrmse": [
+                  0.16511683975125693,
+                  0.16572073824347677
+                ],
+                "samples": 2999
+              }
+            }
+          },
+          "historical_model_recovered": false
+        }
+      },
+      "alignment_checks": {
+        "MLP": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "LSTM": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "PINN": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "NeuralODE": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "SINDy_PI": {
+          "target_time_matches_common_grid_exact": true,
+          "forecast_horizon_seconds": 0.004997751012044915,
+          "latest_observation_time_is_target_minus_dt": true,
+          "reference_acceleration_used_only_for_scoring": true
+        }
+      },
+      "metrics": {
+        "interpolation": {
+          "MLP": {
+            "n": 981,
+            "vector_nrmse": 0.7955269373498711,
+            "component_nrmse": [
+              0.7988416777620737,
+              0.7948703273878401
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 981,
+            "vector_nrmse": 0.07568318745947505,
+            "component_nrmse": [
+              0.06943685094178545,
+              0.07685738782269799
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 981,
+            "vector_nrmse": 1.109617233636282,
+            "component_nrmse": [
+              1.1114503265545812,
+              1.1092546661577585
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 981,
+            "vector_nrmse": 1.0728768177172838,
+            "component_nrmse": [
+              1.2768226405220622,
+              1.027801117134898
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 981,
+            "vector_nrmse": 0.13360052939295683,
+            "component_nrmse": [
+              0.13080020004806575,
+              0.13414694262672852
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 981,
+            "vector_nrmse": 0.12881567424852797,
+            "component_nrmse": [
+              0.1263430946855161,
+              0.12929864796602838
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 981,
+            "vector_nrmse": 0.13366333590191207,
+            "component_nrmse": [
+              0.1309439846438941,
+              0.13419414482139533
+            ],
+            "all_finite": true
+          }
+        },
+        "extrapolation": {
+          "MLP": {
+            "n": 2999,
+            "vector_nrmse": 12.513837455867925,
+            "component_nrmse": [
+              6.16978903601481,
+              13.48416753722191
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 2999,
+            "vector_nrmse": 0.23797656454487764,
+            "component_nrmse": [
+              0.32990712640537206,
+              0.21335860901503892
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 2999,
+            "vector_nrmse": 1.0018722564521318,
+            "component_nrmse": [
+              1.000231755936449,
+              1.0022210568090424
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 2999,
+            "vector_nrmse": 1.879328308758427,
+            "component_nrmse": [
+              2.3167929720808527,
+              1.7723412136192869
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 2999,
+            "vector_nrmse": 0.385878345789754,
+            "component_nrmse": [
+              0.5531659587887326,
+              0.3398067204472221
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 2999,
+            "vector_nrmse": 0.15704397488175506,
+            "component_nrmse": [
+              0.15716436325164054,
+              0.15701834077057794
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 2999,
+            "vector_nrmse": 0.1656149243509215,
+            "component_nrmse": [
+              0.16511683975125693,
+              0.16572073824347677
+            ],
+            "all_finite": true
+          }
+        },
+        "full_matched": {
+          "MLP": {
+            "n": 3980,
+            "vector_nrmse": 11.008685320375166,
+            "component_nrmse": [
+              5.474281790573452,
+              11.844306431094287
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 3980,
+            "vector_nrmse": 0.21231345673116114,
+            "component_nrmse": [
+              0.29382295217824217,
+              0.19089477973037744
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 3980,
+            "vector_nrmse": 1.0273232097170282,
+            "component_nrmse": [
+              1.0253200219259633,
+              1.0277420570644455
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 3980,
+            "vector_nrmse": 1.7295695730197655,
+            "component_nrmse": [
+              2.135153257203727,
+              1.6319563584343886
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 3980,
+            "vector_nrmse": 0.34518395562276766,
+            "component_nrmse": [
+              0.49344216809648506,
+              0.3051629182336587
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 3980,
+            "vector_nrmse": 0.15109931719624028,
+            "component_nrmse": [
+              0.15102958251581414,
+              0.15111391118025672
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 3980,
+            "vector_nrmse": 0.15892625396341944,
+            "component_nrmse": [
+              0.15834912940034104,
+              0.15904680247910088
+            ],
+            "all_finite": true
+          }
+        }
+      }
+    },
+    "vt": {
+      "case": "vt",
+      "raw_case": "VT/clean",
+      "units": "m/s\u00b2",
+      "common_start_raw_index": 20,
+      "common_start_time": 0.0004,
+      "last_time": 0.5,
+      "time_step": 1.9999999999999185e-05,
+      "boundary": 0.05,
+      "methods": [
+        "MLP",
+        "LSTM",
+        "NeuralODE",
+        "SINDy_PI"
+      ],
+      "samples": 24981,
+      "interpolation_samples": 2480,
+      "extrapolation_samples": 22501,
+      "raw_time_sha256": "6716c65c790c372b5739ea254e88788c1e193dece6f68948a0fd31a79adb3794",
+      "raw_reference_sha256": "a932bd079d6a9699a7c2fe049f19d948734403d069aa8fbe357394c7e5c2e0bd",
+      "sources": {
+        "MLP": {
+          "path": "msd_historical/pred/VT/clean/MLP.joblib",
+          "sha256": "25cab49ff8ee6a7479e6ba582707f65b426e298b2d13bca841009c39200aba7f",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 0.001
+        },
+        "LSTM": {
+          "path": "msd_historical/pred/VT/clean/LSTM.joblib",
+          "sha256": "ec0395003c86b54419b7302db7603b2941833f229fe011edbecf1f595a02ec1f",
+          "source_offset_in_raw_test": 20,
+          "canonical_slice_start": 0,
+          "unit_factor": 0.001
+        },
+        "NeuralODE": {
+          "path": "msd_historical/pred/VT/clean/NeuralODE_timescaled.pkl",
+          "sha256": "4220e33c206e237b1d04ca29d07ae9fe9baf26a5c985230295a442b1fed7d1d1",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 0.001
+        },
+        "SINDy_PI": {
+          "coefficient_path": "msd_revision_20261117/diagnostics/sindy_transmission/refit_coefficients.npz",
+          "coefficient_sha256": "73192439cb2347ffc74bcc36c79806b5e56e6893b887d0e2d618ba8e6ab3abe3",
+          "fixed_rows": [
+            0,
+            1,
+            2
+          ],
+          "candidate_count": 363,
+          "library": "D3+A36*V7+A36*D3",
+          "prediction_unit_conversion": "d(v_normalized)/dt * (Vel.std+1e-8) * 1e-3 m/s\u00b2",
+          "historical_model_recovered": false
+        }
+      },
+      "alignment_checks": {
+        "MLP": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "LSTM": {
+          "max_time_difference_float_precision_s": 1.4896392841468042e-08,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "NeuralODE": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "SINDy_PI": {
+          "target_time_matches_common_grid_exact": true,
+          "forecast_horizon_seconds": 1.9999999999999185e-05,
+          "latest_observation_time_is_target_minus_dt": true,
+          "reference_acceleration_used_only_for_scoring": true
+        }
+      },
+      "metrics": {
+        "interpolation": {
+          "MLP": {
+            "n": 2480,
+            "vector_nrmse": 0.9533496586595795,
+            "component_nrmse": [
+              0.9482955239108912,
+              0.9595367157898773,
+              0.9999105917423653
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 2480,
+            "vector_nrmse": 0.003827823575255425,
+            "component_nrmse": [
+              0.003933643640667868,
+              0.013835271951796634,
+              0.00251861924833194
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 2480,
+            "vector_nrmse": 0.12270215102896673,
+            "component_nrmse": [
+              0.12162676527622984,
+              0.42114068743139255,
+              0.13058604050438644
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 2480,
+            "vector_nrmse": 0.0009797998262584156,
+            "component_nrmse": [
+              0.0002560254959349609,
+              0.013118673317476822,
+              0.002984982048402576
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 2480,
+            "vector_nrmse": 0.007102125387365438,
+            "component_nrmse": [
+              0.006920757607487404,
+              0.028427353104922237,
+              0.008498623808468409
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 2480,
+            "vector_nrmse": 0.0009798067520069,
+            "component_nrmse": [
+              0.000256041087049114,
+              0.013118865622155864,
+              0.0029849906359351785
+            ],
+            "all_finite": true
+          }
+        },
+        "extrapolation": {
+          "MLP": {
+            "n": 22501,
+            "vector_nrmse": 1.269376252787861,
+            "component_nrmse": [
+              1.285914808925067,
+              1.067178219493332,
+              1.0001572151709277
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 22501,
+            "vector_nrmse": 0.6348969550603445,
+            "component_nrmse": [
+              0.634270072791755,
+              0.6197681194368581,
+              0.6442975521876201
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 22501,
+            "vector_nrmse": 2.1483644703356823,
+            "component_nrmse": [
+              2.0954935651595705,
+              3.5523198887098024,
+              2.7850547431715325
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 22501,
+            "vector_nrmse": 0.28136290697007477,
+            "component_nrmse": [
+              0.290539376349201,
+              0.14019443116161986,
+              0.057491696277584874
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 22501,
+            "vector_nrmse": 0.011412318419008149,
+            "component_nrmse": [
+              0.01095840665370684,
+              0.03337954251202567,
+              0.016147568026480336
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 22501,
+            "vector_nrmse": 0.001958942663280119,
+            "component_nrmse": [
+              0.0004312399887929171,
+              0.02148824449609213,
+              0.006986867389878995
+            ],
+            "all_finite": true
+          }
+        },
+        "full_matched": {
+          "MLP": {
+            "n": 24981,
+            "vector_nrmse": 1.2684546184102465,
+            "component_nrmse": [
+              1.2849699813925728,
+              1.0670957773212648,
+              1.000155986964131
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 24981,
+            "vector_nrmse": 0.6338390876866452,
+            "component_nrmse": [
+              0.6332480480432031,
+              0.6195182590041679,
+              0.6426910472169163
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 24981,
+            "vector_nrmse": 2.1447964151822925,
+            "component_nrmse": [
+              2.0921282673359034,
+              3.550907194036213,
+              2.7781256095992206
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 24981,
+            "vector_nrmse": 0.28089408781267955,
+            "component_nrmse": [
+              0.2900712009681157,
+              0.14013837863018924,
+              0.05734873000857645
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 24981,
+            "vector_nrmse": 0.011400670804361286,
+            "component_nrmse": [
+              0.01094779476813398,
+              0.03337584444281775,
+              0.016118467814437997
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 24981,
+            "vector_nrmse": 0.0019564956464967445,
+            "component_nrmse": [
+              0.00043079018081604276,
+              0.02148280811684855,
+              0.006972629012738349
+            ],
+            "all_finite": true
+          }
+        }
+      }
+    },
+    "noise10": {
+      "case": "noise10",
+      "raw_case": "single_pendulum/damped0.3_noise10%",
+      "units": "rad/s\u00b2",
+      "common_start_raw_index": 20,
+      "common_start_time": 0.10195412064570943,
+      "last_time": 19.98800539757109,
+      "time_step": 0.004997751012044915,
+      "boundary": 5.0,
+      "methods": [
+        "MLP",
+        "LSTM",
+        "PINN",
+        "NeuralODE",
+        "SINDy_PI"
+      ],
+      "samples": 3980,
+      "interpolation_samples": 981,
+      "extrapolation_samples": 2999,
+      "raw_time_sha256": "3bef3d7bfa355f1f8299bfcf062d3bd1a42f1a1c09b23e264f7d2b4313ab8646",
+      "raw_reference_sha256": "c68cb05ec382a651c92bd885b97000db57f3dd34c6144dd6cce13e7e0c863e00",
+      "sources": {
+        "MLP": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise10%/MLP.joblib",
+          "sha256": "b292edc2402caf877b1d5d5a80a0fbae56e1f5a1361f0d5d9b8425d7d41c4e40",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "LSTM": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise10%/LSTM.joblib",
+          "sha256": "cb0d7820dce69651fad4198b7c2f4f2e8d400980204603ce4057ad32ec4286c1",
+          "source_offset_in_raw_test": 20,
+          "canonical_slice_start": 0,
+          "unit_factor": 1.0
+        },
+        "PINN": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise10%/PINN.joblib",
+          "sha256": "c5804f86d588ecc94b6966cf2d8d9a258e4b396b5049bb02fcb430d3e341a55d",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "NeuralODE": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise10%/NeuralODE.joblib",
+          "sha256": "e3295e00452fecabfb253656487f6aa758124e6cc7a996bab50f81154b037647",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "SINDy_PI": {
+          "path": "msd_revision_20261117/diagnostics/sindy_noise_causal_difference/noise10.npz",
+          "sha256": "eae4d7249ffc330098bb9bd03ea377600c5a474c36b2329fa07ee6fd071e624f",
+          "historical_model_recovered": false,
+          "diagnostic_metadata": {
+            "case": "noise10",
+            "noise_percent": 10,
+            "classification": "Original SINDy-PI with causal observed-trajectory derivative features; next-step output is a one-step hold, not autonomous dynamics",
+            "coefficient_source": "New same-original-configuration noisy-training target-row refit, not a historical checkpoint",
+            "fitting_performed": true,
+            "target_rows_fitted": [
+              1
+            ],
+            "target_row_preselection": "Original acc_ind_for_pred=1; SINDyPI target rows have independent convex objectives",
+            "candidate_count": 34,
+            "candidate_order": "D + Fourier(n_frequencies=4)*D",
+            "candidate_terms_changed": false,
+            "threshold_tuning_performed": false,
+            "threshold": 0.0001,
+            "thresholder": "l1",
+            "tol": 1e-05,
+            "max_iter": 6000,
+            "normalize_columns": false,
+            "intercept": false,
+            "objective": "sum_squares(Theta[:,1]-Theta@xi)+1e-4*norm1(xi), xi[1]=0",
+            "solver_attempts": [
+              {
+                "solver": "OSQP",
+                "status": "optimal",
+                "iterations": 100
+              }
+            ],
+            "solver_status": "optimal",
+            "optimizer_warnings": [
+              "\"polish\" is deprecated. Please use \"polishing\" instead.",
+              "The default value of raise_error will change to True in the future."
+            ],
+            "fit_seconds": 0.05747687502298504,
+            "training_transform_max_abs_difference": 0.0,
+            "training_samples": 1000,
+            "training_cutoff_s": 4.992753261032535,
+            "training_data": "Original noisy theta and omega; original SINDyPILibrary computes their training finite differences internally",
+            "stored_noisy_acceleration_used_as_explicit_training_target": false,
+            "training_file_sha256": "c2bd986e4b353b116d1b70e27c52c02f6a83989368b7b27384b3b441c068c69b",
+            "test_output_sha256": "c68cb05ec382a651c92bd885b97000db57f3dd34c6144dd6cce13e7e0c863e00",
+            "test_data_byte_identical_to_clean": true,
+            "feature_name_warning": "Original printed derivative labels are reversed; numeric order is theta_dot,omega_dot and was verified",
+            "coefficient_file": "msd_revision_20261117/diagnostics/sindy_noise_causal_difference/noise10/coefficients_row1.npz",
+            "coefficient_sha256": "42c63b1ffdbd347ac5dda7550370dc3742b01eee9f225a924ba8f5b6f67d530a",
+            "training_target_reconstruction_nrmse": 2.0239842135233273e-06,
+            "coefficients_changed_after_fit": false,
+            "status": "evaluated",
+            "metrics": {
+              "current_reconstruction": {
+                "all_finite": true,
+                "vector_nrmse": 8.325364618688908e-05,
+                "component_nrmse": [
+                  8.325364618688911e-05
+                ],
+                "samples": 2999
+              },
+              "current_backward_fd_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 8.268951677307154e-05,
+                "component_nrmse": [
+                  8.268951677307155e-05
+                ],
+                "samples": 2999
+              },
+              "next_step_forecast": {
+                "all_finite": true,
+                "vector_nrmse": 0.015037888756820978,
+                "component_nrmse": [
+                  0.01503788875682097
+                ],
+                "samples": 2999
+              },
+              "next_step_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.01503745983992334,
+                "component_nrmse": [
+                  0.015037459839923344
+                ],
+                "samples": 2999
+              },
+              "common_interpolation_next_step": {
+                "all_finite": true,
+                "vector_nrmse": 0.015750024362603258,
+                "component_nrmse": [
+                  0.01575002436260326
+                ],
+                "samples": 981
+              },
+              "common_interpolation_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.01574993976584695,
+                "component_nrmse": [
+                  0.015749939765846953
+                ],
+                "samples": 981
+              },
+              "common_all_time_next_step": {
+                "all_finite": true,
+                "vector_nrmse": 0.015580657568647014,
+                "component_nrmse": [
+                  0.01558065756864702
+                ],
+                "samples": 3980
+              }
+            },
+            "observed_state_columns_zero_based": [
+              0,
+              1
+            ],
+            "reference_acceleration_columns_score_only": [
+              2
+            ],
+            "test_derivative": "(3*x[n]-4*x[n-1]+x[n-2])/(2*dt)",
+            "next_step_rule": "Use row-1 estimate at observation time t[n] unchanged as prediction of acceleration at t[n+1]; no state update",
+            "test_time_step": 0.004997751012044915,
+            "training_time_step": 0.00499775101204458,
+            "first_current_time": 0.01199460242890699,
+            "first_next_step_time": 0.01699235344095157,
+            "first_next_step_scored_time": 5.004747863461442,
+            "last_scored_time": 19.98800539757109,
+            "source_observation_time_for_first_scored_forecast": 4.999750112449397,
+            "common_target_start_original_index": 20,
+            "common_target_start_time": 0.10195412064570943,
+            "first_common_forecast_array_index": 17,
+            "forecast_horizon": 0.004997751012044915,
+            "native_warmup": "Two backward-history samples plus one-step target shift; no truth padding",
+            "future_suffix_perturbation_leaves_past_predictions_exact": true,
+            "test_acceleration_used_as_input": false,
+            "next_step_meets_nrmse_0p10": true,
+            "interpretation": "Noise affects training observations; test observations are clean. This validates a causal observation-assisted one-step protocol, not a long autonomous trajectory prediction."
+          }
+        }
+      },
+      "alignment_checks": {
+        "MLP": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "LSTM": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "PINN": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "NeuralODE": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "SINDy_PI": {
+          "target_time_matches_common_grid_exact": true,
+          "forecast_horizon_seconds": 0.004997751012044915,
+          "latest_observation_time_is_target_minus_dt": true,
+          "reference_acceleration_used_only_for_scoring": true
+        }
+      },
+      "metrics": {
+        "interpolation": {
+          "MLP": {
+            "n": 981,
+            "vector_nrmse": 0.0568543135249881,
+            "component_nrmse": [
+              0.05685431352498811
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 981,
+            "vector_nrmse": 0.09513177742539976,
+            "component_nrmse": [
+              0.0951317774253998
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 981,
+            "vector_nrmse": 0.002444434077897321,
+            "component_nrmse": [
+              0.002444434077897322
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 981,
+            "vector_nrmse": 0.42795524767705184,
+            "component_nrmse": [
+              0.42795524767705195
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 981,
+            "vector_nrmse": 0.015750024362603258,
+            "component_nrmse": [
+              0.01575002436260326
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 981,
+            "vector_nrmse": 0.01574780497519467,
+            "component_nrmse": [
+              0.015747804975194665
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 981,
+            "vector_nrmse": 0.01574993976584695,
+            "component_nrmse": [
+              0.015749939765846953
+            ],
+            "all_finite": true
+          }
+        },
+        "extrapolation": {
+          "MLP": {
+            "n": 2999,
+            "vector_nrmse": 117.04334539658787,
+            "component_nrmse": [
+              117.04334539658788
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 2999,
+            "vector_nrmse": 0.09209515370555618,
+            "component_nrmse": [
+              0.09209515370555617
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 2999,
+            "vector_nrmse": 0.8690077062784352,
+            "component_nrmse": [
+              0.8690077062784356
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 2999,
+            "vector_nrmse": 2.7590928116101514,
+            "component_nrmse": [
+              2.759092811610152
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 2999,
+            "vector_nrmse": 0.015037888756820978,
+            "component_nrmse": [
+              0.01503788875682097
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 2999,
+            "vector_nrmse": 0.015036975137130539,
+            "component_nrmse": [
+              0.015036975137130546
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 2999,
+            "vector_nrmse": 0.01503745983992334,
+            "component_nrmse": [
+              0.015037459839923344
+            ],
+            "all_finite": true
+          }
+        },
+        "full_matched": {
+          "MLP": {
+            "n": 3980,
+            "vector_nrmse": 57.580372187852376,
+            "component_nrmse": [
+              57.580372187852404
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 3980,
+            "vector_nrmse": 0.09440580668093712,
+            "component_nrmse": [
+              0.09440580668093718
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 3980,
+            "vector_nrmse": 0.427520150599978,
+            "component_nrmse": [
+              0.42752015059997833
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 3980,
+            "vector_nrmse": 1.40756411319274,
+            "component_nrmse": [
+              1.4075641131927403
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 3980,
+            "vector_nrmse": 0.015580657568647014,
+            "component_nrmse": [
+              0.01558065756864702
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 3980,
+            "vector_nrmse": 0.01557874363098091,
+            "component_nrmse": [
+              0.015578743630980892
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 3980,
+            "vector_nrmse": 0.015580492558719463,
+            "component_nrmse": [
+              0.015580492558719463
+            ],
+            "all_finite": true
+          }
+        }
+      }
+    },
+    "noise20": {
+      "case": "noise20",
+      "raw_case": "single_pendulum/damped0.3_noise20%",
+      "units": "rad/s\u00b2",
+      "common_start_raw_index": 20,
+      "common_start_time": 0.10195412064570943,
+      "last_time": 19.98800539757109,
+      "time_step": 0.004997751012044915,
+      "boundary": 5.0,
+      "methods": [
+        "MLP",
+        "LSTM",
+        "PINN",
+        "NeuralODE",
+        "SINDy_PI"
+      ],
+      "samples": 3980,
+      "interpolation_samples": 981,
+      "extrapolation_samples": 2999,
+      "raw_time_sha256": "3bef3d7bfa355f1f8299bfcf062d3bd1a42f1a1c09b23e264f7d2b4313ab8646",
+      "raw_reference_sha256": "c68cb05ec382a651c92bd885b97000db57f3dd34c6144dd6cce13e7e0c863e00",
+      "sources": {
+        "MLP": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise20%/MLP.joblib",
+          "sha256": "ded071baba6a72fcaa17443232c5fbb862f4bfc9e3302e3bc422a6ddf6b62c4f",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "LSTM": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise20%/LSTM.joblib",
+          "sha256": "fe1eea3b01655daa12f82acdc584f9e0c9cb853c5ceb1155038ddf04c397c139",
+          "source_offset_in_raw_test": 20,
+          "canonical_slice_start": 0,
+          "unit_factor": 1.0
+        },
+        "PINN": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise20%/PINN.joblib",
+          "sha256": "7ef3d2a92910185df1ca2ab6bc826d4f1fb6359f959057be0e907650ff911912",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "NeuralODE": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise20%/NeuralODE.joblib",
+          "sha256": "d1fa29231cc9433f2a4ea48c78f8a59e5c32f96bdcf64c80e4ea76cfa5917f40",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "SINDy_PI": {
+          "path": "msd_revision_20261117/diagnostics/sindy_noise_causal_difference/noise20.npz",
+          "sha256": "1dd2295ef3a3a52678e43f22c67f74330e9e45a9ffd03dbc22d1c5782f35f01c",
+          "historical_model_recovered": false,
+          "diagnostic_metadata": {
+            "case": "noise20",
+            "noise_percent": 20,
+            "classification": "Original SINDy-PI with causal observed-trajectory derivative features; next-step output is a one-step hold, not autonomous dynamics",
+            "coefficient_source": "New same-original-configuration noisy-training target-row refit, not a historical checkpoint",
+            "fitting_performed": true,
+            "target_rows_fitted": [
+              1
+            ],
+            "target_row_preselection": "Original acc_ind_for_pred=1; SINDyPI target rows have independent convex objectives",
+            "candidate_count": 34,
+            "candidate_order": "D + Fourier(n_frequencies=4)*D",
+            "candidate_terms_changed": false,
+            "threshold_tuning_performed": false,
+            "threshold": 0.0001,
+            "thresholder": "l1",
+            "tol": 1e-05,
+            "max_iter": 6000,
+            "normalize_columns": false,
+            "intercept": false,
+            "objective": "sum_squares(Theta[:,1]-Theta@xi)+1e-4*norm1(xi), xi[1]=0",
+            "solver_attempts": [
+              {
+                "solver": "OSQP",
+                "status": "optimal",
+                "iterations": 100
+              }
+            ],
+            "solver_status": "optimal",
+            "optimizer_warnings": [
+              "\"polish\" is deprecated. Please use \"polishing\" instead.",
+              "The default value of raise_error will change to True in the future."
+            ],
+            "fit_seconds": 0.032709124963730574,
+            "training_transform_max_abs_difference": 0.0,
+            "training_samples": 1000,
+            "training_cutoff_s": 4.992753261032535,
+            "training_data": "Original noisy theta and omega; original SINDyPILibrary computes their training finite differences internally",
+            "stored_noisy_acceleration_used_as_explicit_training_target": false,
+            "training_file_sha256": "c8728b31988b3017c8a31c8a35c79d4dfbb6777ab0000c2db0ae0009801894b0",
+            "test_output_sha256": "c68cb05ec382a651c92bd885b97000db57f3dd34c6144dd6cce13e7e0c863e00",
+            "test_data_byte_identical_to_clean": true,
+            "feature_name_warning": "Original printed derivative labels are reversed; numeric order is theta_dot,omega_dot and was verified",
+            "coefficient_file": "msd_revision_20261117/diagnostics/sindy_noise_causal_difference/noise20/coefficients_row1.npz",
+            "coefficient_sha256": "65da28c8667cfb4039def9028b64dfb8d274d233d14d0b73829f5f6716182638",
+            "training_target_reconstruction_nrmse": 3.0633131565180104e-06,
+            "coefficients_changed_after_fit": false,
+            "status": "evaluated",
+            "metrics": {
+              "current_reconstruction": {
+                "all_finite": true,
+                "vector_nrmse": 8.383554132001346e-05,
+                "component_nrmse": [
+                  8.383554132001342e-05
+                ],
+                "samples": 2999
+              },
+              "current_backward_fd_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 8.268951677307154e-05,
+                "component_nrmse": [
+                  8.268951677307155e-05
+                ],
+                "samples": 2999
+              },
+              "next_step_forecast": {
+                "all_finite": true,
+                "vector_nrmse": 0.015037608003311737,
+                "component_nrmse": [
+                  0.015037608003311739
+                ],
+                "samples": 2999
+              },
+              "next_step_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.01503745983992334,
+                "component_nrmse": [
+                  0.015037459839923344
+                ],
+                "samples": 2999
+              },
+              "common_interpolation_next_step": {
+                "all_finite": true,
+                "vector_nrmse": 0.015749561918802862,
+                "component_nrmse": [
+                  0.01574956191880286
+                ],
+                "samples": 981
+              },
+              "common_interpolation_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.01574993976584695,
+                "component_nrmse": [
+                  0.015749939765846953
+                ],
+                "samples": 981
+              },
+              "common_all_time_next_step": {
+                "all_finite": true,
+                "vector_nrmse": 0.01558023765485357,
+                "component_nrmse": [
+                  0.015580237654853564
+                ],
+                "samples": 3980
+              }
+            },
+            "observed_state_columns_zero_based": [
+              0,
+              1
+            ],
+            "reference_acceleration_columns_score_only": [
+              2
+            ],
+            "test_derivative": "(3*x[n]-4*x[n-1]+x[n-2])/(2*dt)",
+            "next_step_rule": "Use row-1 estimate at observation time t[n] unchanged as prediction of acceleration at t[n+1]; no state update",
+            "test_time_step": 0.004997751012044915,
+            "training_time_step": 0.00499775101204458,
+            "first_current_time": 0.01199460242890699,
+            "first_next_step_time": 0.01699235344095157,
+            "first_next_step_scored_time": 5.004747863461442,
+            "last_scored_time": 19.98800539757109,
+            "source_observation_time_for_first_scored_forecast": 4.999750112449397,
+            "common_target_start_original_index": 20,
+            "common_target_start_time": 0.10195412064570943,
+            "first_common_forecast_array_index": 17,
+            "forecast_horizon": 0.004997751012044915,
+            "native_warmup": "Two backward-history samples plus one-step target shift; no truth padding",
+            "future_suffix_perturbation_leaves_past_predictions_exact": true,
+            "test_acceleration_used_as_input": false,
+            "next_step_meets_nrmse_0p10": true,
+            "interpretation": "Noise affects training observations; test observations are clean. This validates a causal observation-assisted one-step protocol, not a long autonomous trajectory prediction."
+          }
+        }
+      },
+      "alignment_checks": {
+        "MLP": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "LSTM": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "PINN": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "NeuralODE": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "SINDy_PI": {
+          "target_time_matches_common_grid_exact": true,
+          "forecast_horizon_seconds": 0.004997751012044915,
+          "latest_observation_time_is_target_minus_dt": true,
+          "reference_acceleration_used_only_for_scoring": true
+        }
+      },
+      "metrics": {
+        "interpolation": {
+          "MLP": {
+            "n": 981,
+            "vector_nrmse": 0.10571617398088252,
+            "component_nrmse": [
+              0.10571617398088254
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 981,
+            "vector_nrmse": 0.10448508934369492,
+            "component_nrmse": [
+              0.10448508934369491
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 981,
+            "vector_nrmse": 0.002444434077897321,
+            "component_nrmse": [
+              0.002444434077897322
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 981,
+            "vector_nrmse": 1.206363072487219,
+            "component_nrmse": [
+              1.2063630724872196
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 981,
+            "vector_nrmse": 0.015749561918802862,
+            "component_nrmse": [
+              0.01574956191880286
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 981,
+            "vector_nrmse": 0.01574780497519467,
+            "component_nrmse": [
+              0.015747804975194665
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 981,
+            "vector_nrmse": 0.01574993976584695,
+            "component_nrmse": [
+              0.015749939765846953
+            ],
+            "all_finite": true
+          }
+        },
+        "extrapolation": {
+          "MLP": {
+            "n": 2999,
+            "vector_nrmse": 98.93716584916179,
+            "component_nrmse": [
+              98.93716584916177
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 2999,
+            "vector_nrmse": 0.0988254745903975,
+            "component_nrmse": [
+              0.09882547459039745
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 2999,
+            "vector_nrmse": 0.8690077062784352,
+            "component_nrmse": [
+              0.8690077062784356
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 2999,
+            "vector_nrmse": 2.535815804401327,
+            "component_nrmse": [
+              2.5358158044013264
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 2999,
+            "vector_nrmse": 0.015037608003311737,
+            "component_nrmse": [
+              0.015037608003311739
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 2999,
+            "vector_nrmse": 0.015036975137130539,
+            "component_nrmse": [
+              0.015036975137130546
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 2999,
+            "vector_nrmse": 0.01503745983992334,
+            "component_nrmse": [
+              0.015037459839923344
+            ],
+            "all_finite": true
+          }
+        },
+        "full_matched": {
+          "MLP": {
+            "n": 3980,
+            "vector_nrmse": 48.67296721354214,
+            "component_nrmse": [
+              48.67296721354214
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 3980,
+            "vector_nrmse": 0.10314382573372453,
+            "component_nrmse": [
+              0.10314382573372453
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 3980,
+            "vector_nrmse": 0.427520150599978,
+            "component_nrmse": [
+              0.42752015059997833
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 3980,
+            "vector_nrmse": 1.6307618689252141,
+            "component_nrmse": [
+              1.6307618689252137
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 3980,
+            "vector_nrmse": 0.01558023765485357,
+            "component_nrmse": [
+              0.015580237654853564
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 3980,
+            "vector_nrmse": 0.01557874363098091,
+            "component_nrmse": [
+              0.015578743630980892
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 3980,
+            "vector_nrmse": 0.015580492558719463,
+            "component_nrmse": [
+              0.015580492558719463
+            ],
+            "all_finite": true
+          }
+        }
+      }
+    },
+    "noise30": {
+      "case": "noise30",
+      "raw_case": "single_pendulum/damped0.3_noise30%",
+      "units": "rad/s\u00b2",
+      "common_start_raw_index": 20,
+      "common_start_time": 0.10195412064570943,
+      "last_time": 19.98800539757109,
+      "time_step": 0.004997751012044915,
+      "boundary": 5.0,
+      "methods": [
+        "MLP",
+        "LSTM",
+        "PINN",
+        "NeuralODE",
+        "SINDy_PI"
+      ],
+      "samples": 3980,
+      "interpolation_samples": 981,
+      "extrapolation_samples": 2999,
+      "raw_time_sha256": "3bef3d7bfa355f1f8299bfcf062d3bd1a42f1a1c09b23e264f7d2b4313ab8646",
+      "raw_reference_sha256": "c68cb05ec382a651c92bd885b97000db57f3dd34c6144dd6cce13e7e0c863e00",
+      "sources": {
+        "MLP": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise30%/MLP.joblib",
+          "sha256": "e77023d780d6e9cf2807e5def78c4a64a7dd2220388337c2bd7c79eb8498f3f1",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "LSTM": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise30%/LSTM.joblib",
+          "sha256": "1e3555c3d0791c0e929b024f4f89cfd22cdcd7511bbc5d345db89d9baefa60b7",
+          "source_offset_in_raw_test": 20,
+          "canonical_slice_start": 0,
+          "unit_factor": 1.0
+        },
+        "PINN": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise30%/PINN.joblib",
+          "sha256": "eae6535791ba16ead0a3262d8234bf5ffd0059bee33dfa51ce8fb8188a3337d4",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "NeuralODE": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise30%/NeuralODE.joblib",
+          "sha256": "9633ac3a0f9af6d03d478fe7b6e68a6f34ac7889096687e379cfc96285010ed6",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "SINDy_PI": {
+          "path": "msd_revision_20261117/diagnostics/sindy_noise_causal_difference/noise30.npz",
+          "sha256": "a2bba7a541ee204ef32f6d9448077d4f8322f0c698a3cd6f21e5a5ddb5a96eb9",
+          "historical_model_recovered": false,
+          "diagnostic_metadata": {
+            "case": "noise30",
+            "noise_percent": 30,
+            "classification": "Original SINDy-PI with causal observed-trajectory derivative features; next-step output is a one-step hold, not autonomous dynamics",
+            "coefficient_source": "New same-original-configuration noisy-training target-row refit, not a historical checkpoint",
+            "fitting_performed": true,
+            "target_rows_fitted": [
+              1
+            ],
+            "target_row_preselection": "Original acc_ind_for_pred=1; SINDyPI target rows have independent convex objectives",
+            "candidate_count": 34,
+            "candidate_order": "D + Fourier(n_frequencies=4)*D",
+            "candidate_terms_changed": false,
+            "threshold_tuning_performed": false,
+            "threshold": 0.0001,
+            "thresholder": "l1",
+            "tol": 1e-05,
+            "max_iter": 6000,
+            "normalize_columns": false,
+            "intercept": false,
+            "objective": "sum_squares(Theta[:,1]-Theta@xi)+1e-4*norm1(xi), xi[1]=0",
+            "solver_attempts": [
+              {
+                "solver": "OSQP",
+                "status": "optimal",
+                "iterations": 150
+              }
+            ],
+            "solver_status": "optimal",
+            "optimizer_warnings": [
+              "\"polish\" is deprecated. Please use \"polishing\" instead.",
+              "The default value of raise_error will change to True in the future."
+            ],
+            "fit_seconds": 0.04807924997294322,
+            "training_transform_max_abs_difference": 0.0,
+            "training_samples": 1000,
+            "training_cutoff_s": 4.992753261032535,
+            "training_data": "Original noisy theta and omega; original SINDyPILibrary computes their training finite differences internally",
+            "stored_noisy_acceleration_used_as_explicit_training_target": false,
+            "training_file_sha256": "a3afdb72a6d89e7d6397d4681eec22af0f9f46ede80a98f55afaf10ec6c1eb4f",
+            "test_output_sha256": "c68cb05ec382a651c92bd885b97000db57f3dd34c6144dd6cce13e7e0c863e00",
+            "test_data_byte_identical_to_clean": true,
+            "feature_name_warning": "Original printed derivative labels are reversed; numeric order is theta_dot,omega_dot and was verified",
+            "coefficient_file": "msd_revision_20261117/diagnostics/sindy_noise_causal_difference/noise30/coefficients_row1.npz",
+            "coefficient_sha256": "b5438cfc6749e36bc541412c8b8f2dee38a39e3086d71fc1215abb0e2d7ce26e",
+            "training_target_reconstruction_nrmse": 8.118476277344477e-06,
+            "coefficients_changed_after_fit": false,
+            "status": "evaluated",
+            "metrics": {
+              "current_reconstruction": {
+                "all_finite": true,
+                "vector_nrmse": 8.436513505699239e-05,
+                "component_nrmse": [
+                  8.436513505699239e-05
+                ],
+                "samples": 2999
+              },
+              "current_backward_fd_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 8.268951677307154e-05,
+                "component_nrmse": [
+                  8.268951677307155e-05
+                ],
+                "samples": 2999
+              },
+              "next_step_forecast": {
+                "all_finite": true,
+                "vector_nrmse": 0.015036855150052883,
+                "component_nrmse": [
+                  0.015036855150052878
+                ],
+                "samples": 2999
+              },
+              "next_step_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.01503745983992334,
+                "component_nrmse": [
+                  0.015037459839923344
+                ],
+                "samples": 2999
+              },
+              "common_interpolation_next_step": {
+                "all_finite": true,
+                "vector_nrmse": 0.015749151119329674,
+                "component_nrmse": [
+                  0.01574915111932967
+                ],
+                "samples": 981
+              },
+              "common_interpolation_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.01574993976584695,
+                "component_nrmse": [
+                  0.015749939765846953
+                ],
+                "samples": 981
+              },
+              "common_all_time_next_step": {
+                "all_finite": true,
+                "vector_nrmse": 0.01557974703347737,
+                "component_nrmse": [
+                  0.015579747033477385
+                ],
+                "samples": 3980
+              }
+            },
+            "observed_state_columns_zero_based": [
+              0,
+              1
+            ],
+            "reference_acceleration_columns_score_only": [
+              2
+            ],
+            "test_derivative": "(3*x[n]-4*x[n-1]+x[n-2])/(2*dt)",
+            "next_step_rule": "Use row-1 estimate at observation time t[n] unchanged as prediction of acceleration at t[n+1]; no state update",
+            "test_time_step": 0.004997751012044915,
+            "training_time_step": 0.00499775101204458,
+            "first_current_time": 0.01199460242890699,
+            "first_next_step_time": 0.01699235344095157,
+            "first_next_step_scored_time": 5.004747863461442,
+            "last_scored_time": 19.98800539757109,
+            "source_observation_time_for_first_scored_forecast": 4.999750112449397,
+            "common_target_start_original_index": 20,
+            "common_target_start_time": 0.10195412064570943,
+            "first_common_forecast_array_index": 17,
+            "forecast_horizon": 0.004997751012044915,
+            "native_warmup": "Two backward-history samples plus one-step target shift; no truth padding",
+            "future_suffix_perturbation_leaves_past_predictions_exact": true,
+            "test_acceleration_used_as_input": false,
+            "next_step_meets_nrmse_0p10": true,
+            "interpretation": "Noise affects training observations; test observations are clean. This validates a causal observation-assisted one-step protocol, not a long autonomous trajectory prediction."
+          }
+        }
+      },
+      "alignment_checks": {
+        "MLP": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "LSTM": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "PINN": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "NeuralODE": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "SINDy_PI": {
+          "target_time_matches_common_grid_exact": true,
+          "forecast_horizon_seconds": 0.004997751012044915,
+          "latest_observation_time_is_target_minus_dt": true,
+          "reference_acceleration_used_only_for_scoring": true
+        }
+      },
+      "metrics": {
+        "interpolation": {
+          "MLP": {
+            "n": 981,
+            "vector_nrmse": 0.1474627295190297,
+            "component_nrmse": [
+              0.1474627295190297
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 981,
+            "vector_nrmse": 0.20746917697603248,
+            "component_nrmse": [
+              0.20746917697603234
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 981,
+            "vector_nrmse": 0.002444434077897321,
+            "component_nrmse": [
+              0.002444434077897322
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 981,
+            "vector_nrmse": 1.256067464379113,
+            "component_nrmse": [
+              1.2560674643791128
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 981,
+            "vector_nrmse": 0.015749151119329674,
+            "component_nrmse": [
+              0.01574915111932967
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 981,
+            "vector_nrmse": 0.01574780497519467,
+            "component_nrmse": [
+              0.015747804975194665
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 981,
+            "vector_nrmse": 0.01574993976584695,
+            "component_nrmse": [
+              0.015749939765846953
+            ],
+            "all_finite": true
+          }
+        },
+        "extrapolation": {
+          "MLP": {
+            "n": 2999,
+            "vector_nrmse": 113.99228278799718,
+            "component_nrmse": [
+              113.99228278799713
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 2999,
+            "vector_nrmse": 0.2641582818287137,
+            "component_nrmse": [
+              0.2641582818287137
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 2999,
+            "vector_nrmse": 0.8690077062784352,
+            "component_nrmse": [
+              0.8690077062784356
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 2999,
+            "vector_nrmse": 2.3714293120454437,
+            "component_nrmse": [
+              2.371429312045442
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 2999,
+            "vector_nrmse": 0.015036855150052883,
+            "component_nrmse": [
+              0.015036855150052878
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 2999,
+            "vector_nrmse": 0.015036975137130539,
+            "component_nrmse": [
+              0.015036975137130546
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 2999,
+            "vector_nrmse": 0.01503745983992334,
+            "component_nrmse": [
+              0.015037459839923344
+            ],
+            "all_finite": true
+          }
+        },
+        "full_matched": {
+          "MLP": {
+            "n": 3980,
+            "vector_nrmse": 56.07950475290702,
+            "component_nrmse": [
+              56.07950475290701
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 3980,
+            "vector_nrmse": 0.22251785952185157,
+            "component_nrmse": [
+              0.22251785952185132
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 3980,
+            "vector_nrmse": 0.427520150599978,
+            "component_nrmse": [
+              0.42752015059997833
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 3980,
+            "vector_nrmse": 1.5990373052447506,
+            "component_nrmse": [
+              1.5990373052447504
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 3980,
+            "vector_nrmse": 0.01557974703347737,
+            "component_nrmse": [
+              0.015579747033477385
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 3980,
+            "vector_nrmse": 0.01557874363098091,
+            "component_nrmse": [
+              0.015578743630980892
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 3980,
+            "vector_nrmse": 0.015580492558719463,
+            "component_nrmse": [
+              0.015580492558719463
+            ],
+            "all_finite": true
+          }
+        }
+      }
+    },
+    "noise40": {
+      "case": "noise40",
+      "raw_case": "single_pendulum/damped0.3_noise40%",
+      "units": "rad/s\u00b2",
+      "common_start_raw_index": 20,
+      "common_start_time": 0.10195412064570943,
+      "last_time": 19.98800539757109,
+      "time_step": 0.004997751012044915,
+      "boundary": 5.0,
+      "methods": [
+        "MLP",
+        "LSTM",
+        "PINN",
+        "NeuralODE",
+        "SINDy_PI"
+      ],
+      "samples": 3980,
+      "interpolation_samples": 981,
+      "extrapolation_samples": 2999,
+      "raw_time_sha256": "3bef3d7bfa355f1f8299bfcf062d3bd1a42f1a1c09b23e264f7d2b4313ab8646",
+      "raw_reference_sha256": "c68cb05ec382a651c92bd885b97000db57f3dd34c6144dd6cce13e7e0c863e00",
+      "sources": {
+        "MLP": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise40%/MLP.joblib",
+          "sha256": "39e9997c1d0aad16d78f45ee43393209ec7b3e921b3e74a05c375fd7a9f7cea3",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "LSTM": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise40%/LSTM.joblib",
+          "sha256": "a43a0945ab64ca5a54aae4efcdb187228c41eb9d7fa2fc6ef44446f5c555ded8",
+          "source_offset_in_raw_test": 20,
+          "canonical_slice_start": 0,
+          "unit_factor": 1.0
+        },
+        "PINN": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise40%/PINN.joblib",
+          "sha256": "4c71afd066f989c823a3b701045a23960de17d3b283586970ddf86585018f9ea",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "NeuralODE": {
+          "path": "msd_historical/pred/single_pendulum/damped0.3_noise40%/NeuralODE.joblib",
+          "sha256": "044d186438a01b06595e1378fca0dff2980a8a5e0a6c63b8c8972410e58647e9",
+          "source_offset_in_raw_test": 0,
+          "canonical_slice_start": 20,
+          "unit_factor": 1.0
+        },
+        "SINDy_PI": {
+          "path": "msd_revision_20261117/diagnostics/sindy_noise_causal_difference/noise40.npz",
+          "sha256": "c3c2af0b1a4137ea41f7a673a5c187d563223c7bf3949916df1e4c1727bfdd9f",
+          "historical_model_recovered": false,
+          "diagnostic_metadata": {
+            "case": "noise40",
+            "noise_percent": 40,
+            "classification": "Original SINDy-PI with causal observed-trajectory derivative features; next-step output is a one-step hold, not autonomous dynamics",
+            "coefficient_source": "New same-original-configuration noisy-training target-row refit, not a historical checkpoint",
+            "fitting_performed": true,
+            "target_rows_fitted": [
+              1
+            ],
+            "target_row_preselection": "Original acc_ind_for_pred=1; SINDyPI target rows have independent convex objectives",
+            "candidate_count": 34,
+            "candidate_order": "D + Fourier(n_frequencies=4)*D",
+            "candidate_terms_changed": false,
+            "threshold_tuning_performed": false,
+            "threshold": 0.0001,
+            "thresholder": "l1",
+            "tol": 1e-05,
+            "max_iter": 6000,
+            "normalize_columns": false,
+            "intercept": false,
+            "objective": "sum_squares(Theta[:,1]-Theta@xi)+1e-4*norm1(xi), xi[1]=0",
+            "solver_attempts": [
+              {
+                "solver": "OSQP",
+                "status": "optimal",
+                "iterations": 1425
+              }
+            ],
+            "solver_status": "optimal",
+            "optimizer_warnings": [
+              "\"polish\" is deprecated. Please use \"polishing\" instead.",
+              "The default value of raise_error will change to True in the future."
+            ],
+            "fit_seconds": 0.4916477089864202,
+            "training_transform_max_abs_difference": 0.0,
+            "training_samples": 1000,
+            "training_cutoff_s": 4.992753261032535,
+            "training_data": "Original noisy theta and omega; original SINDyPILibrary computes their training finite differences internally",
+            "stored_noisy_acceleration_used_as_explicit_training_target": false,
+            "training_file_sha256": "9cc077b3db7aacf5a9228968215becf4b92973d7b73e8627bff1b299e4624c54",
+            "test_output_sha256": "c68cb05ec382a651c92bd885b97000db57f3dd34c6144dd6cce13e7e0c863e00",
+            "test_data_byte_identical_to_clean": true,
+            "feature_name_warning": "Original printed derivative labels are reversed; numeric order is theta_dot,omega_dot and was verified",
+            "coefficient_file": "msd_revision_20261117/diagnostics/sindy_noise_causal_difference/noise40/coefficients_row1.npz",
+            "coefficient_sha256": "f310414cdd748b874083e96b8d5f3dff3a4abb4f468c73f7b7631516fd4e69e4",
+            "training_target_reconstruction_nrmse": 2.8143947067900386e-05,
+            "coefficients_changed_after_fit": false,
+            "status": "evaluated",
+            "metrics": {
+              "current_reconstruction": {
+                "all_finite": true,
+                "vector_nrmse": 8.472584873467194e-05,
+                "component_nrmse": [
+                  8.472584873467195e-05
+                ],
+                "samples": 2999
+              },
+              "current_backward_fd_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 8.268951677307154e-05,
+                "component_nrmse": [
+                  8.268951677307155e-05
+                ],
+                "samples": 2999
+              },
+              "next_step_forecast": {
+                "all_finite": true,
+                "vector_nrmse": 0.015036367472191002,
+                "component_nrmse": [
+                  0.015036367472190997
+                ],
+                "samples": 2999
+              },
+              "next_step_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.01503745983992334,
+                "component_nrmse": [
+                  0.015037459839923344
+                ],
+                "samples": 2999
+              },
+              "common_interpolation_next_step": {
+                "all_finite": true,
+                "vector_nrmse": 0.015750802460805423,
+                "component_nrmse": [
+                  0.015750802460805423
+                ],
+                "samples": 981
+              },
+              "common_interpolation_backward_fd_hold_baseline": {
+                "all_finite": true,
+                "vector_nrmse": 0.01574993976584695,
+                "component_nrmse": [
+                  0.015749939765846953
+                ],
+                "samples": 981
+              },
+              "common_all_time_next_step": {
+                "all_finite": true,
+                "vector_nrmse": 0.015580898433268174,
+                "component_nrmse": [
+                  0.015580898433268172
+                ],
+                "samples": 3980
+              }
+            },
+            "observed_state_columns_zero_based": [
+              0,
+              1
+            ],
+            "reference_acceleration_columns_score_only": [
+              2
+            ],
+            "test_derivative": "(3*x[n]-4*x[n-1]+x[n-2])/(2*dt)",
+            "next_step_rule": "Use row-1 estimate at observation time t[n] unchanged as prediction of acceleration at t[n+1]; no state update",
+            "test_time_step": 0.004997751012044915,
+            "training_time_step": 0.00499775101204458,
+            "first_current_time": 0.01199460242890699,
+            "first_next_step_time": 0.01699235344095157,
+            "first_next_step_scored_time": 5.004747863461442,
+            "last_scored_time": 19.98800539757109,
+            "source_observation_time_for_first_scored_forecast": 4.999750112449397,
+            "common_target_start_original_index": 20,
+            "common_target_start_time": 0.10195412064570943,
+            "first_common_forecast_array_index": 17,
+            "forecast_horizon": 0.004997751012044915,
+            "native_warmup": "Two backward-history samples plus one-step target shift; no truth padding",
+            "future_suffix_perturbation_leaves_past_predictions_exact": true,
+            "test_acceleration_used_as_input": false,
+            "next_step_meets_nrmse_0p10": true,
+            "interpretation": "Noise affects training observations; test observations are clean. This validates a causal observation-assisted one-step protocol, not a long autonomous trajectory prediction."
+          }
+        }
+      },
+      "alignment_checks": {
+        "MLP": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "LSTM": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "PINN": {
+          "max_time_difference_float_precision_s": 0.0,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "NeuralODE": {
+          "max_time_difference_float_precision_s": 9.536266531995352e-07,
+          "prediction_values_unchanged_except_common_slice_and_unit_conversion": true
+        },
+        "SINDy_PI": {
+          "target_time_matches_common_grid_exact": true,
+          "forecast_horizon_seconds": 0.004997751012044915,
+          "latest_observation_time_is_target_minus_dt": true,
+          "reference_acceleration_used_only_for_scoring": true
+        }
+      },
+      "metrics": {
+        "interpolation": {
+          "MLP": {
+            "n": 981,
+            "vector_nrmse": 0.17233868590608,
+            "component_nrmse": [
+              0.17233868590607992
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 981,
+            "vector_nrmse": 0.1876481157707606,
+            "component_nrmse": [
+              0.18764811577076057
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 981,
+            "vector_nrmse": 0.002444434077897321,
+            "component_nrmse": [
+              0.002444434077897322
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 981,
+            "vector_nrmse": 0.9102284088939081,
+            "component_nrmse": [
+              0.9102284088939079
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 981,
+            "vector_nrmse": 0.015750802460805423,
+            "component_nrmse": [
+              0.015750802460805423
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 981,
+            "vector_nrmse": 0.01574780497519467,
+            "component_nrmse": [
+              0.015747804975194665
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 981,
+            "vector_nrmse": 0.01574993976584695,
+            "component_nrmse": [
+              0.015749939765846953
+            ],
+            "all_finite": true
+          }
+        },
+        "extrapolation": {
+          "MLP": {
+            "n": 2999,
+            "vector_nrmse": 143.69658976538554,
+            "component_nrmse": [
+              143.69658976538545
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 2999,
+            "vector_nrmse": 0.23038423195904253,
+            "component_nrmse": [
+              0.2303842319590425
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 2999,
+            "vector_nrmse": 0.8690077062784352,
+            "component_nrmse": [
+              0.8690077062784356
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 2999,
+            "vector_nrmse": 1.0146823841661199,
+            "component_nrmse": [
+              1.0146823841661203
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 2999,
+            "vector_nrmse": 0.015036367472191002,
+            "component_nrmse": [
+              0.015036367472190997
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 2999,
+            "vector_nrmse": 0.015036975137130539,
+            "component_nrmse": [
+              0.015036975137130546
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 2999,
+            "vector_nrmse": 0.01503745983992334,
+            "component_nrmse": [
+              0.015037459839923344
+            ],
+            "all_finite": true
+          }
+        },
+        "full_matched": {
+          "MLP": {
+            "n": 3980,
+            "vector_nrmse": 70.69277345127833,
+            "component_nrmse": [
+              70.6927734512783
+            ],
+            "all_finite": true
+          },
+          "LSTM": {
+            "n": 3980,
+            "vector_nrmse": 0.19883551152580248,
+            "component_nrmse": [
+              0.19883551152580262
+            ],
+            "all_finite": true
+          },
+          "PINN": {
+            "n": 3980,
+            "vector_nrmse": 0.427520150599978,
+            "component_nrmse": [
+              0.42752015059997833
+            ],
+            "all_finite": true
+          },
+          "NeuralODE": {
+            "n": 3980,
+            "vector_nrmse": 0.9365777301445639,
+            "component_nrmse": [
+              0.9365777301445641
+            ],
+            "all_finite": true
+          },
+          "SINDy_PI": {
+            "n": 3980,
+            "vector_nrmse": 0.015580898433268174,
+            "component_nrmse": [
+              0.015580898433268172
+            ],
+            "all_finite": true
+          },
+          "baseline_previous_observation": {
+            "n": 3980,
+            "vector_nrmse": 0.01557874363098091,
+            "component_nrmse": [
+              0.015578743630980892
+            ],
+            "all_finite": true
+          },
+          "baseline_backward_difference_hold": {
+            "n": 3980,
+            "vector_nrmse": 0.015580492558719463,
+            "component_nrmse": [
+              0.015580492558719463
+            ],
+            "all_finite": true
+          }
+        }
+      }
+    }
+  },
+  "pending_cases": [],
+  "limitations": [
+    "Different methods use different observational inputs; results are conditional on those information sets.",
+    "Original VT full-record normalization retained; no train-only reprocessing/retraining.",
+    "VT velocity/acceleration possible one-sample alignment issue remains unverified; no shift applied.",
+    "SINDy-PI files come from same-configuration refits, not recovered historical coefficient checkpoints."
+  ]
+}

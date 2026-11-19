@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-11-19T05:16:37.334727+00:00",
+  "source_hashes": {
+    "system.py": "cd89fcad3e6a4badf61f7bc15b006099c2307acddf4c996d47d5ff9f26e88aa3",
+    "methods/mlp_lstm.py": "19561435e3b9f7c9654af13b71c2236d5593bf411d75e97e71d5fa42e34ec75d",
+    "methods/lstm_expanded_grid.py": "6df1559c3b476497d9b5e125c6e8fa4f660e06f74a486e71198515ce9d1363ea",
+    "methods/lstm_family_246.py": "a5ddb8aa4d7dbcf1b3371d8da163b9d7d492ed4958f16d657c5392cf43eb2da2",
+    "methods/pinn.py": "71f9f34453214aca0dee35b8749ca233c0358125dd7274ff75086954596c515b",
+    "methods/neural_ode.py": "a12c54044105e2758e73561e19b16b087eccc2fd92bb3f57470318d08eabc314",
+    "methods/sindy_custom_mass_spring.py": "99899977b90f2c73a877efd3a8b496cc861b0a3aa421438506803edbeebd1163",
+    "methods/run_n6_aux.py": "3e2cc4314875c8216b904e232fbb55df6cf680d90dc87117b762760e0a49bc02",
+    "methods/run_n6_pinn_node.py": "9d46b58194ebfdf1e75798d2fdc2bda8c4977c370c1f1053cb84c4a950e550b4"
+  },
+  "data_hashes": {
+    "2": "aeab22a1c3f9ee1d84efb842a6304c52b1de2f998845f632ca53c199781ca694",
+    "4": "547b0c298a0656958da742c72b7c0baea841035446946a91a377936f90b5318a",
+    "6": "e5ecf9293ee1cf991d13822ffa51b0d05757da936af9a1d7280148e26ccce51e",
+    "8": "70295a0e06b9a7856a0ebb2d947a54d8a822ecc8e53b7ee01e828cd7fad94514"
+  }
+}

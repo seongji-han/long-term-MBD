@@ -1,0 +1,591 @@
+{
+  "status": "passed",
+  "selected_prediction_count": 39,
+  "replayed": true,
+  "source_and_data_hashes_verified": true,
+  "means_and_sample_standard_deviations_verified": true,
+  "results": [
+    {
+      "dof": 2,
+      "method": "MLP",
+      "seed": 42,
+      "nrmse": 13.05802463457422,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/MLP/N2/trials/d4_w256_lr5e-04_s42/checkpoint.pt",
+          "sha256": "eb800bf01906aae07ab76a14b9dab33fc1ca117bbabc0076c95e4a8bf88164ff"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "MLP",
+      "seed": 123,
+      "nrmse": 14.499331764388723,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/MLP/N2/trials/d4_w256_lr5e-04_s123/checkpoint.pt",
+          "sha256": "fec3d6df5428c9a4bc21e85f2a2af659abb3e0c7c32277666c24cfb5ec623806"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "MLP",
+      "seed": 2026,
+      "nrmse": 14.039176541213102,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/MLP/N2/trials/d4_w256_lr5e-04_s2026/checkpoint.pt",
+          "sha256": "097931dec6955dc9d1d85b791403ba85380eb0daffe4a1913cd856c81199b7a8"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "LSTM",
+      "seed": 42,
+      "nrmse": 0.1266653718971559,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/LSTM_family_246/trials/N2_l20_d2_w64_lr5e-03_s42/checkpoint.pt",
+          "sha256": "cad21a02b42c07f145f5a4bde4877d5ea90b0da9f5bb36cfbe90e073b740b5be"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "LSTM",
+      "seed": 123,
+      "nrmse": 0.14066123189539778,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/LSTM_family_246/trials/N2_l20_d2_w64_lr5e-03_s123/checkpoint.pt",
+          "sha256": "e37e8e6572c022d99b0fa57bf42980731ece066881d64ccdfb3c3b3b10dc2d29"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "LSTM",
+      "seed": 2026,
+      "nrmse": 0.12479352340242711,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/LSTM_family_246/trials/N2_l20_d2_w64_lr5e-03_s2026/checkpoint.pt",
+          "sha256": "cb24cfcd0c1a1a0ab396bc49a0b168446af4cdf92b1ff7ec1b4642a27e1713e3"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "PINN",
+      "seed": 42,
+      "nrmse": 0.9603234937711772,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/PINN/N2/trials/d5_w64_lr5e-04_s42/best.pt",
+          "sha256": "7dd8862ce82c89bc1404561f32c4f6de22c429ce386b031046269ceb791bbce7"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "PINN",
+      "seed": 123,
+      "nrmse": 0.9576540752221071,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/PINN/N2/seed_123/best.pt",
+          "sha256": "fca8d7882cbb13e37b7f1d155dd3828ff4fc599a92b0b754ba2937fc71ec3c43"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "PINN",
+      "seed": 2026,
+      "nrmse": 0.9590911480726216,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/PINN/N2/seed_2026/best.pt",
+          "sha256": "cd01c14f135157d7f0d06d79897cdc4362519fe995dc01cf0ac75cd84bf1ea4f"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "NeuralODE",
+      "seed": 42,
+      "nrmse": 2.3287077195080412,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/NeuralODE/N2/trials/d4_w64_lr5e-04_s42/best.pt",
+          "sha256": "26cb7acf3673874ce349e918eaaf1327cc99754640984e3de53af74a058456e2"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "NeuralODE",
+      "seed": 123,
+      "nrmse": 2.1967400104701893,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/NeuralODE/N2/repeats/d4_w64_lr5e-04_s123/best.pt",
+          "sha256": "bb6740f3209033ec1916b7eb5284313f894c5bc6667b781c210b049a7b9729ce"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "NeuralODE",
+      "seed": 2026,
+      "nrmse": 2.2503401739066926,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/NeuralODE/N2/repeats/d4_w64_lr5e-04_s2026/best.pt",
+          "sha256": "144837fd02c35388eff6ca996725b994e5bbd25810200a2adb2883ddc3472c43"
+        }
+      ]
+    },
+    {
+      "dof": 2,
+      "method": "SINDy_PI_custom",
+      "seed": 42,
+      "nrmse": 0.01138484497401189,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/SINDy_PI_custom/N2/row_0/coefficients.npz",
+          "sha256": "7786280f7812e125747d7282506d424280f29945b9a30fde59c4b335a1bc3e74"
+        },
+        {
+          "path": "results/SINDy_PI_custom/N2/row_1/coefficients.npz",
+          "sha256": "22d7118c2338bad7d5a6395bde61f0c6146015f8a0ef3dded11fb2f36bfddaae"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "MLP",
+      "seed": 42,
+      "nrmse": 16.868188533770493,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/MLP/N4/trials/d4_w256_lr5e-04_s42/checkpoint.pt",
+          "sha256": "5cf0c9da8dbb84e37591096a4b73e5fc805c3e2ca1e3dd759025af6a01453f20"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "MLP",
+      "seed": 123,
+      "nrmse": 15.238458503801409,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/MLP/N4/trials/d4_w256_lr5e-04_s123/checkpoint.pt",
+          "sha256": "ce40072c0cd4f5adfc28a0137183a5941753acad5e665a3a40d1759c950b3d2f"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "MLP",
+      "seed": 2026,
+      "nrmse": 14.335145476919246,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/MLP/N4/trials/d4_w256_lr5e-04_s2026/checkpoint.pt",
+          "sha256": "f2741e67c8d1b605100d0d22df66551271f2021a38e87d325ba5ccc7af4a0185"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "LSTM",
+      "seed": 42,
+      "nrmse": 0.5210826968346054,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/LSTM_family_246/trials/N4_l20_d2_w32_lr1e-03_s42/checkpoint.pt",
+          "sha256": "0b3f36332299b43c126449ba5f5bb0fbdb9bdc3daa01d7d20435250b23bd0699"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "LSTM",
+      "seed": 123,
+      "nrmse": 0.5313067795071751,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/LSTM_family_246/trials/N4_l20_d2_w32_lr1e-03_s123/checkpoint.pt",
+          "sha256": "bdf438fabd662b68008846f45b06cd72b0ec4082a50cbbc6b3fa46eb8171dc67"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "LSTM",
+      "seed": 2026,
+      "nrmse": 0.5351098628552807,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/LSTM_family_246/trials/N4_l20_d2_w32_lr1e-03_s2026/checkpoint.pt",
+          "sha256": "34a0cb2db7e28b53ac3812b7e17ac608d3693fff169e87a989b66d16a60cb881"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "PINN",
+      "seed": 42,
+      "nrmse": 0.9581862513016676,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/PINN/N4/trials/d5_w32_lr1e-03_s42/best.pt",
+          "sha256": "398790e9229bc2f9c8b3780d62747e37236696bdad0b93a2631dafc01c60eb0b"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "PINN",
+      "seed": 123,
+      "nrmse": 0.9512426529941463,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/PINN/N4/seed_123/best.pt",
+          "sha256": "349f3231b34bef02640d8f05bcd391be6b117c637baad666a5c0ebe54f147870"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "PINN",
+      "seed": 2026,
+      "nrmse": 0.935767575567591,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/PINN/N4/seed_2026/best.pt",
+          "sha256": "719b5b19207315645e0f54c6a07cc44002e3658f8876ae3a6cec986cdff13fdd"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "NeuralODE",
+      "seed": 42,
+      "nrmse": 1.1201705508740567,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/NeuralODE/N4/trials/d4_w128_lr5e-04_s42/best.pt",
+          "sha256": "f4314a92201a73a1564bdc9c9b8a425f484172aa233fb2e031b276c2a14745c0"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "NeuralODE",
+      "seed": 123,
+      "nrmse": 1.1000304062888586,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/NeuralODE/N4/repeats/d4_w128_lr5e-04_s123/best.pt",
+          "sha256": "f8fbf884d0ca4805f73ffc3d1146947ac3a24c38a1e6aef8e70bc390d9deb134"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "NeuralODE",
+      "seed": 2026,
+      "nrmse": 1.0710090018228853,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/NeuralODE/N4/repeats/d4_w128_lr5e-04_s2026/best.pt",
+          "sha256": "c957f28da61331a2b33fc1ae85ed3d33cad6104057a0cc0ee2e99caef4d5b8aa"
+        }
+      ]
+    },
+    {
+      "dof": 4,
+      "method": "SINDy_PI_custom",
+      "seed": 42,
+      "nrmse": 0.012616170220700901,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/SINDy_PI_custom/N4/row_0/coefficients.npz",
+          "sha256": "6f311ecf6ee4cedd88d10c15c872ab8f1dc4c2f260ab4b84c4dd8f1be9ddac7a"
+        },
+        {
+          "path": "results/SINDy_PI_custom/N4/row_1/coefficients.npz",
+          "sha256": "340fc068a33096cc12ea549b9225e9cc2176aaca061864db97c8b4bca873a3da"
+        },
+        {
+          "path": "results/SINDy_PI_custom/N4/row_2/coefficients.npz",
+          "sha256": "4f38bc9c8277aed8fbe03c507303203a375aa8882245509af6ec0c16275a8a36"
+        },
+        {
+          "path": "results/SINDy_PI_custom/N4/row_3/coefficients.npz",
+          "sha256": "ad26e2b100549df58f9e4a7f9b2c3b460e881fb8e0018259e74473fe67e32098"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "MLP",
+      "seed": 42,
+      "nrmse": 11.879829602802495,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/MLP/N6/trials/d4_w256_lr5e-04_s42/checkpoint.pt",
+          "sha256": "0de7f1eab350d3711cbebff77db296bfdfa74e69301a85806faa03050caa0ee8"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "MLP",
+      "seed": 123,
+      "nrmse": 12.619110776786494,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/MLP/N6/trials/d4_w256_lr5e-04_s123/checkpoint.pt",
+          "sha256": "d4cf4418b92bd2994bca3e7e40a69183ec5ee4bc619d1839247e9c0eac0567f9"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "MLP",
+      "seed": 2026,
+      "nrmse": 9.518516446354774,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/MLP/N6/trials/d4_w256_lr5e-04_s2026/checkpoint.pt",
+          "sha256": "10306c5d9d1de923b78518b144c077aa696758a52fbeaca2dc9bef3d3ccd4c2d"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "LSTM",
+      "seed": 42,
+      "nrmse": 0.5173305506928144,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/LSTM_family_246/trials/N6_l20_d2_w64_lr5e-03_s42/checkpoint.pt",
+          "sha256": "09ee9124e6675134a14d463ae9d6466b7cfc501e7b7e49e735fce8ab8be24135"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "LSTM",
+      "seed": 123,
+      "nrmse": 0.5549597057012067,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/LSTM_family_246/trials/N6_l20_d2_w64_lr5e-03_s123/checkpoint.pt",
+          "sha256": "01cd8e07479397c3574b9f48e80b0774c09dc4573bd90e4e9c2777c2eb1794eb"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "LSTM",
+      "seed": 2026,
+      "nrmse": 0.5664582017236838,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/LSTM_family_246/trials/N6_l20_d2_w64_lr5e-03_s2026/checkpoint.pt",
+          "sha256": "cc7ab85c60f2254f5365165cc6664c79c438d2f3e07b37376db7a8aa81f35f4c"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "PINN",
+      "seed": 42,
+      "nrmse": 0.9559973870873522,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/PINN/N6/trials/d5_w64_lr1e-03_s42/best.pt",
+          "sha256": "52ab27338249f769762c74c4cf00ae759f826cf4f91b49f6590e17782fcbb076"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "PINN",
+      "seed": 123,
+      "nrmse": 0.968683593217339,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/PINN/N6/seed_123/best.pt",
+          "sha256": "be7c2170632c8e98058a5e2063e97511eb4fa29aebe1ef242488a3cf85393ca0"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "PINN",
+      "seed": 2026,
+      "nrmse": 0.9667309163235375,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/PINN/N6/seed_2026/best.pt",
+          "sha256": "57b553bb770b0b7470a5174d7a79ab9cdbac307aded1ddf83d9d246a30f7d31d"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "NeuralODE",
+      "seed": 42,
+      "nrmse": 1.1904306169956758,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/NeuralODE/N6/trials/d4_w128_lr5e-04_s42/best.pt",
+          "sha256": "e82dad1f5b10dd2db2b906ee4f5110c0b10f95b0b8bba59bbcb00e29271c9348"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "NeuralODE",
+      "seed": 123,
+      "nrmse": 1.2164748221786563,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/NeuralODE/N6/repeats/d4_w128_lr5e-04_s123/best.pt",
+          "sha256": "51a01ca5d8043c1d566ac693e3a0769189edc69da4654191bf75b002a86ff649"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "NeuralODE",
+      "seed": 2026,
+      "nrmse": 1.204811272353162,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/NeuralODE/N6/repeats/d4_w128_lr5e-04_s2026/best.pt",
+          "sha256": "1f2ccf1d39e975747f0ce3b1ff94f6ddcf4b7e1712a3265f615c5447d3d8eb7f"
+        }
+      ]
+    },
+    {
+      "dof": 6,
+      "method": "SINDy_PI_custom",
+      "seed": 42,
+      "nrmse": 0.01285022317360241,
+      "post_training_samples": 3000,
+      "replay_max_absolute_difference": 0.0,
+      "checkpoints": [
+        {
+          "path": "results/SINDy_PI_custom/N6/row_0/coefficients.npz",
+          "sha256": "6d70c7003b5db1b3ce8b37f1cede176d65b0870cc895b9b3dc6ffc4ce5a1118d"
+        },
+        {
+          "path": "results/SINDy_PI_custom/N6/row_1/coefficients.npz",
+          "sha256": "9646e58e37b2a45ae4f8e4576bc17240b5422cf3835593e16b65771fc48f6a12"
+        },
+        {
+          "path": "results/SINDy_PI_custom/N6/row_2/coefficients.npz",
+          "sha256": "898c14c664dd4b25eef6790faea2cc68aa472730dd112bad1766a8a321eed51e"
+        },
+        {
+          "path": "results/SINDy_PI_custom/N6/row_3/coefficients.npz",
+          "sha256": "15c5042faa83ec3dd1e7275b3d60e88bde0315c6ae0ee082d628f4e170115b27"
+        },
+        {
+          "path": "results/SINDy_PI_custom/N6/row_4/coefficients.npz",
+          "sha256": "111b20d430a67b1737fdd63d616105ddcb5212fedede4feb7f4e6bb286dc06f8"
+        },
+        {
+          "path": "results/SINDy_PI_custom/N6/row_5/coefficients.npz",
+          "sha256": "cd753cae75b270869c1855e14fff68bc495b2cb8def33b48edbe289f6cdeea19"
+        }
+      ]
+    }
+  ]
+}

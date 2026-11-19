@@ -1,0 +1,52 @@
+{
+  "amendment": "003b_staged_window_expansion",
+  "registered_utc": "2026-11-19T00:00:18.466410+00:00",
+  "supersedes": "Only Cartesian execution scope of003; all other settings unchanged.",
+  "reason": "MeasuredCPUonlyruntime:5layers256unitswindow80 about3hours per2000epoch trial. Author asked fullAppendixgrid plus optionally longerwindows; informed full480wouldexceedshortdeadline. Optionalchoice returnednoanswer, announcedstageddefault beforetraining ornewtestevaluation.",
+  "stage1": {
+    "dofs": [
+      2,
+      4
+    ],
+    "windows": [
+      20
+    ],
+    "depths": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "widths": [
+      32,
+      50,
+      64,
+      128,
+      256
+    ],
+    "learning_rates": [
+      0.005,
+      0.001,
+      0.0005,
+      0.0001
+    ],
+    "grid_trials": 160,
+    "reusable_completed_trials": 16
+  },
+  "stage2": {
+    "trigger": "All160stage1trial outcomes recorded; selections use only commonvalidationindex80 onward.",
+    "selection": "Three completed configurations with lowestcommonvalidationNRMSE perDOF; parametercount andshorterwindowbreakexactties.",
+    "windows": [
+      40,
+      80
+    ],
+    "additional_trials": 12,
+    "freeze": "Record top3choices beforetraininglongerwindows; neverconsultnewtestscores."
+  },
+  "final": "Selectoverallwinner andeachwindowwinner bycommonvalidation, same1%relative/smallestparameterrule. Repeat overallselectedconfiguration withseeds123and2026; preserveandreportallthree. Evaluateonlyaftergridoutcomesandselectionsarefrozen.",
+  "total_grid_trials_if_all_successful": 172,
+  "planned_worker_count": 8,
+  "threads_per_worker": 1,
+  "epochs_per_trial": 2000,
+  "no_new_manuscript_edits": true
+}

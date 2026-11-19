@@ -1,0 +1,22 @@
+{
+  "study": "Nonlinear grounded mass-spring chain, version 2 supplementary experiment",
+  "status": "fixed_before_training",
+  "degrees_of_freedom": [2, 4, 6],
+  "physics": {"mass": 1.0, "damping": 0.05, "linear_stiffness": 4.0, "cubic_stiffness": 1.0, "coupling_stiffness": 1.0, "boundary": "free path graph with grounded onsite linear and cubic springs", "initial_energy_per_dof": 1.0, "initial_condition_seed": 20261119},
+  "time": {"train_end": 5.0, "test_end": 20.0, "step": 0.005, "validation": "midpoint grid within [0,5], distinct from training timestamps", "extrapolation": "t > 5 seconds", "common_start_index": 20},
+  "observations": {"noise": 0.0, "LSTM": "previous 20 measured accelerations, one-step prediction", "SINDy_PI": "state observations through previous time; second-order backward differences; one-step hold", "MLP": "direct time-to-acceleration", "PINN": "physics-only time-to-displacement and acceleration differentiation; no response loss", "NeuralODE": "integrated augmented [q,v,a] state from t=0; no subsequent response observations"},
+  "normalization": "neural response normalization, if used, fit to training data only; PINN residual nondimensionalization uses declared physical scales only",
+  "seeds": {"grid": 42, "selected_repeats": [123, 2026]},
+  "selection": {"metric": "validation joint acceleration NRMSE", "domain": "within [0,5] only", "near_tie_relative_tolerance": 0.01, "near_tie_rule": "smallest parameter count among candidates within 1% of best validation error, then lower validation error", "test_results": "evaluated after model and checkpoint selection"},
+  "grids": {
+    "MLP": {"depths": [2,4], "widths": [32,64], "learning_rates": [0.001,0.0005], "epochs": 2000},
+    "LSTM": {"depths": [2,4], "widths": [32,64], "learning_rates": [0.001,0.0005], "epochs": 2000, "batch_size": 32, "sequence_length": 20},
+    "PINN": {"depths": [3,5], "widths": [32,64], "learning_rates": [0.001,0.0005], "adam_iterations": 3000, "lbfgs_iterations": 1000, "collocation_points": 1000},
+    "NeuralODE": {"depths": [2,4], "widths": [64,128], "learning_rates": [0.001,0.0005], "iterations": 3000, "batch_size": 32, "window_length": 20, "weight_decay": 0.00001},
+    "SINDy_PI": {"polynomial_degree": 3, "include_bias": true, "full_state_polynomials": true, "derivative_channels": "all 2N state derivatives", "regression_targets": "N acceleration derivative channels", "threshold": 0.0001, "tol": 0.00001, "max_iter": 6000, "normalize_columns": false, "fallback": "ECOS for numerical solver failure, unchanged l1 objective"}
+  },
+  "training_extensions": "Allowed only when training/validation histories indicate unresolved convergence, applied consistently and logged before viewing test errors.",
+  "reported_metrics": ["joint acceleration NRMSE", "per-component acceleration NRMSE", "training-domain fit", "validation error", "training and inference times", "selected-seed variation"],
+  "diagnostics": ["acceleration persistence", "backward finite-difference hold", "reference energy balance", "20-second scaled-state FTLE"],
+  "manuscript_changes": "No manuscript or response-letter changes in this experiment stage."
+}

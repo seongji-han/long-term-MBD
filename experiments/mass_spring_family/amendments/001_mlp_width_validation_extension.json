@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-11-18T20:14:10.601067+00:00",
+  "method": "MLP",
+  "type": "validation-driven architecture-pool extension",
+  "original_protocol_unchanged": true,
+  "reason": "Selected validation NRMSE about .114,.127,.115 and plateaued learning rates; dropout train-mode vs eval MSE indicates remaining regularized model capacity limit. Epoch-only extension unlikely to resolve. Test scores were not consulted.",
+  "degrees_of_freedom": [
+    2,
+    4,
+    8
+  ],
+  "additional_widths": [
+    128,
+    256
+  ],
+  "depths": [
+    2,
+    4
+  ],
+  "learning_rates": [
+    0.001,
+    0.0005
+  ],
+  "epochs": 2000,
+  "total_configurations_per_N": 16,
+  "dropout": 0.1,
+  "selection": "same validation-only NRMSE and 1% near-tie size preference",
+  "repeats": [
+    123,
+    2026
+  ],
+  "prior_runs": "retained; final selection recomputed over all 16 grid runs",
+  "source": "within author-confirmed historical width candidate pool"
+}
